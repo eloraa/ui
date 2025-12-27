@@ -28,7 +28,7 @@ export default function NotFound() {
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-6 flex items-center justify-center z-10 light text-foreground">
-        <div className="rounded-full bg-background/75 backdrop-blur text-sm">
+        <div className="rounded-full backdrop-blur text-sm  dark:bg-background/75 bg-white/75">
           <ul className="flex items-center justify-center gap-4">
             <li className="px-4 py-3 border-r border-foreground/5">
               <Link href="/directory" className="text-foreground transition-colors hover:text-accent">
