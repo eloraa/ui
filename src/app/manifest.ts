@@ -17,7 +17,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     theme_color: color,
     protocol_handlers: [
       {
-        protocol: 'web+u_ui',
+        protocol: 'web+uui',
         url: '/?__url_scheme=%s',
       },
     ],

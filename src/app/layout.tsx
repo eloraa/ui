@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { IBM_Plex_Mono, Inter } from 'next/font/google';
 import './globals.css';
 import { Theme } from './theme';
+import { Header } from '@/components/header/header';
 
 const inter = Inter({
   variable: '--font-sans',
@@ -29,6 +30,7 @@ export default function RootLayout({
       <body>
         <div style={{ display: 'contents' }}>
           <Theme />
+          <Header />
           {children}
         </div>
       </body>
