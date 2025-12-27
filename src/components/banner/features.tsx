@@ -1,4 +1,5 @@
 import { CopyScreen } from './examples/copy-screen';
+import { SaveToCollection } from './examples/save-to-collection';
 
 export const Features = () => {
   return (
@@ -16,7 +17,11 @@ export const Features = () => {
           </div>
         </div>
         <div className="text-center">
-          <div className="aspect-square bg-muted rounded-2xl"></div>
+          <div className="aspect-square bg-muted rounded-2xl">
+            <div className="flex items-center justify-center size-full">
+              <SaveToCollection />
+            </div>
+          </div>
           <div className="pt-4">
             <h1 className="md:text-lg font-medium">Save to collections</h1>
             <p className="mt-1 max-md:text-sm text-secondary/60">Collect your favorite designs and UI components into one place.</p>
