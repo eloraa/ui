@@ -4,8 +4,8 @@ import { HeadingText } from '../ui/heading-text';
 
 export const Banner = () => {
   return (
-    <div className="flex h-140 max-h-svh md:min-h-[calc(100svh-10rem)] relative">
-      <div className="container flex items-center justify-center">
+    <div className="flex h-140 max-h-svh md:min-h-[calc(100svh-15rem)] relative">
+      <div className="container max-w-[1440px] flex items-center justify-center">
         <div>
           <div className="max-md:px-4">
             <HeadingText className="w-full max-w-xl max-md:h-32" />
