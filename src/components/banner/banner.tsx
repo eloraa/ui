@@ -9,7 +9,7 @@ export const Banner = () => {
         <div>
           <div className="max-md:px-4">
             <HeadingText className="w-full max-w-xl max-md:h-32" />
-            <span className="sr-only">IInspiration for UI Interfaces</span>
+            <span className="sr-only">Inspiration for UI Interfaces</span>
           </div>
           <p className="max-w-xl text-center mx-auto">Discover UI ideas, micro-interactions, and components drawn from real products</p>
 

@@ -3,7 +3,7 @@ import { Features } from '@/components/banner/features';
 
 export default function Home() {
   return (
-    <main>
+    <main className="bg-background">
       <Banner />
       <Features />
     </main>

@@ -51,6 +51,7 @@
   --color-accent-foreground: var(--accent-foreground);
 }
 
+.light,
 :root {
   --background: oklch(0.975 0.004 106.5);
   --foreground: oklch(0.145 0 0);
