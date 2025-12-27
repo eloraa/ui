@@ -11,7 +11,7 @@ const StickerCanvas = dynamic(() => import('./canvas').then(mod => ({ default: m
 
 export const Footer = () => {
   return (
-    <footer className="bg-white dark:bg-background light h-120 relative text-foreground" style={{ colorScheme: 'light' }}>
+    <footer className="bg-white dark:bg-black light h-120 relative text-foreground">
       <div className="container h-full max-w-[1440px]">
         <div className="flex items-center justify-center h-full">
           <div>
@@ -22,7 +22,7 @@ export const Footer = () => {
               </div>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-6 flex justify-center">
               <Button size="lg" className="text-base px-4 rounded-full h-11 active:scale-95" asChild>
                 <Link href="/signin">Get started now</Link>
               </Button>
