@@ -1,9 +1,15 @@
+import { CopyScreen } from './examples/copy-screen';
+
 export const Features = () => {
   return (
     <div className="container max-w-[1440px] pb-12">
       <div className="grid md:grid-cols-3 gap-6">
         <div className="text-center">
-          <div className="aspect-square bg-muted rounded-2xl"></div>
+          <div className="aspect-square bg-muted rounded-2xl">
+            <div className="flex items-center justify-center size-full">
+              <CopyScreen />
+            </div>
+          </div>
           <div className="pt-4">
             <h1 className="md:text-lg font-medium">Copy screen</h1>
             <p className="mt-1 max-md:text-sm text-secondary/60">Download designs you like or copy them as images, as well as UI component code.</p>
