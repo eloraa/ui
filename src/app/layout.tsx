@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { IBM_Plex_Mono, Inter } from 'next/font/google';
 import './globals.css';
+import { Theme } from './theme';
 
 const inter = Inter({
   variable: '--font-sans',
@@ -24,9 +25,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${ibm_plex_mono.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${ibm_plex_mono.variable} antialiased`} suppressHydrationWarning>
       <body>
-        <div style={{ display: 'contents' }}>{children}</div>
+        <div style={{ display: 'contents' }}>
+          <Theme />
+          {children}
+        </div>
       </body>
     </html>
   );
