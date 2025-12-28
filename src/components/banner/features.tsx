@@ -1,4 +1,5 @@
 import { CopyScreen } from './examples/copy-screen';
+import { InspirationBoard } from './examples/inspiration-board';
 import { SaveToCollection } from './examples/save-to-collection';
 
 export const Features = () => {
@@ -28,7 +29,11 @@ export const Features = () => {
           </div>
         </div>
         <div className="text-center">
-          <div className="aspect-square bg-muted rounded-2xl"></div>
+          <div className="aspect-square bg-muted rounded-2xl">
+            <div className="flex items-center justify-center size-full">
+              <InspirationBoard />
+            </div>
+          </div>
           <div className="pt-4">
             <h1 className="md:text-lg font-medium">Inspiration Board</h1>
             <p className="mt-1 max-md:text-sm text-secondary/60">A shared space to gather website ideas for research and direction.</p>

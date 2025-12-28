@@ -87,8 +87,8 @@ export const CopyScreen = () => {
             }}
           >
             <div className="flex items-center gap-2">
-              <Kbd className="bg-foreground/10">Ctrl</Kbd>
-              <Kbd className="bg-foreground/10">C</Kbd>
+              <Kbd className="bg-foreground/10 text-[10px]">Ctrl</Kbd>
+              <Kbd className="bg-foreground/10 text-[10px]">C</Kbd>
             </div>
           </motion.div>
         </Button>
