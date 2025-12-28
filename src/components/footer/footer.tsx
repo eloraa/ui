@@ -50,7 +50,7 @@ export const Footer = () => {
         </div>
       </div>
       <div className="absolute inset-0 pointer-events-none">
-        <StickerCanvas />
+        {/* <StickerCanvas /> */}
       </div>
     </footer>
   );
