@@ -50,19 +50,17 @@ const getSystemTheme = (): 'light' | 'dark' => {
 export const useTheme = create<ThemeState>(set => ({
   selectedTheme: 'light',
   theme: 'light',
-  variant: 'default',
   initialized: false,
   setTheme: theme => {
     const newSelectedTheme = theme;
     const newTheme = theme === 'system' ? getSystemTheme() : theme;
-    set(() => ({
+
+    set({
       selectedTheme: newSelectedTheme,
       theme: newTheme,
-    }));
-    set(() => {
-      applyTheme(newTheme);
-      return {};
     });
+
+    applyTheme(newTheme);
     setCookie('selectedTheme', newSelectedTheme);
     setCookie('theme', newTheme);
   },

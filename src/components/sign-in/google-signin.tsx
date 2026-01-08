@@ -1,11 +1,11 @@
 'use client';
 
-import { Button } from '../../ui/button';
+import { Button } from '../ui/button';
 import { forwardRef } from 'react';
 import { cn } from '@/lib/utils';
-import { Spinner } from '../../ui/spinner';
+import { Spinner } from '../ui/spinner';
 import { useAuthStore } from '@/store/auth';
-import { GoogleLogo } from '../../ui/icons';
+import { GoogleLogo } from '../ui/icons';
 
 type GoogleLoginProps = React.ComponentPropsWithoutRef<typeof Button> & {
   onClick?: () => void;
