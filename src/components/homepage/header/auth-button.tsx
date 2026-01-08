@@ -1,8 +1,8 @@
+import { UserDropdown } from '@/components/main/header/user-dropdown';
 import { Button } from '@/components/ui/button';
 import { auth } from '@/lib/server/auth';
 import { headers } from 'next/headers';
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 
 export const AuthButton = async () => {
   const session = await auth.api.getSession({
@@ -10,7 +10,14 @@ export const AuthButton = async () => {
   });
 
   if (session) {
-    return redirect('/discover/screens');
+    return (
+      <div className="flex items-center gap-3">
+        <UserDropdown />
+        <Button size="lg" className="rounded-full text-sm h-9 px-3" asChild>
+          <Link href="/discover/screens">Discover</Link>
+        </Button>
+      </div>
+    );
   }
   return (
     <Button size="lg" variant="outline" className="bg-transparent dark:bg-transparent rounded-full text-sm h-9 px-3" asChild>

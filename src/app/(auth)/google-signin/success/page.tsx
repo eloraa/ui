@@ -5,7 +5,18 @@ import { useEffect } from 'react';
 
 export default function GooglLogin() {
   useEffect(() => {
-    window.opener.onLoginSuccess();
+    // Send success message to the opener window
+    if (window.opener) {
+      window.opener.postMessage(
+        { type: 'google-signin-success' },
+        window.location.origin
+      );
+
+      // Close this popup after a short delay
+      setTimeout(() => {
+        window.close();
+      }, 500);
+    }
   }, []);
 
   return (

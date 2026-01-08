@@ -105,26 +105,57 @@ export const Signin = () => {
 
     const newWindow = window.open('/google-signin', 'Google Sign In', `width=${400 / systemZoom},height=${650 / systemZoom},top=${top},left=${left}`);
 
-    window.onLoginSuccess = () => {
-      window.location.href = '/discover';
-      newWindow?.close();
+    if (!newWindow) {
+      setGoogleError('Failed to open authentication window');
+      return;
+    }
+
+    newWindow.focus();
+
+    // Listen for messages from the popup
+    const handleMessage = (event: MessageEvent) => {
+      // Verify the message is from our domain
+      if (event.origin !== window.location.origin) return;
+
+      if (event.data.type === 'google-signin-success') {
+        window.removeEventListener('message', handleMessage);
+        window.location.href = '/discover';
+      } else if (event.data.type === 'google-signin-error') {
+        window.removeEventListener('message', handleMessage);
+        setGoogleError(event.data.message || 'Authentication failed');
+        setViewState('default');
+      }
     };
 
-    if (newWindow) {
-      newWindow.focus();
+    window.addEventListener('message', handleMessage);
 
-      const checkWindowClosed = setInterval(() => {
-        if (newWindow.closed) {
-          clearInterval(checkWindowClosed);
-          // Check if login was successful or user just closed the window
-          if (window.location.pathname.startsWith('/discover')) {
-            setGoogleError('Authentication cancelled or failed');
-          }
-        }
-      }, 500);
-    } else {
-      setGoogleError('Failed to open authentication window');
-    }
+    // Fallback: detect if user closed the popup without completing auth
+    // Use a more robust approach that doesn't rely on window.closed
+    let authCompleted = false;
+    const handleBeforeUnload = () => {
+      authCompleted = true;
+    };
+
+    // Set a timeout to check if auth was completed
+    const timeoutId = setTimeout(() => {
+      if (!authCompleted) {
+        window.removeEventListener('message', handleMessage);
+        setGoogleError('Authentication timed out');
+        setViewState('default');
+      }
+    }, 300000); // 5 minute timeout
+
+    // Cleanup
+    const cleanup = () => {
+      window.removeEventListener('message', handleMessage);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      clearTimeout(timeoutId);
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    // Store cleanup function for later use
+    (window as Window & { __googleSigninCleanup?: () => void }).__googleSigninCleanup = cleanup;
   };
 
   const handleBackToDefault = () => {

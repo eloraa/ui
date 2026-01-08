@@ -9,16 +9,27 @@ import { Spinner } from '@/components/ui/spinner';
 export const metadata: Metadata = {
   title: 'Get started | UI',
 };
-export default async function SigninPage() {
+const SignInComponent = async () => {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
-  if (session) return redirect('/discover/screens');
+  if (session) redirect('/discover/screens');
   return (
     <main className="h-svh flex items-center justify-center">
-      <Suspense fallback={<Spinner className="size-8" />}>
-        <Signin />
-      </Suspense>
+      <Signin />
     </main>
+  );
+};
+export default async function SigninPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="h-svh flex items-center justify-center">
+          <Spinner className="size-8" />
+        </main>
+      }
+    >
+      <SignInComponent />
+    </Suspense>
   );
 }

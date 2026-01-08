@@ -10,11 +10,28 @@ export default function GooglLogin() {
   const router = useRouter();
 
   useEffect(() => {
-    if (session) router.push('/discover/screens');
-    else {
+    if (session) {
+      router.push('/discover/screens');
+    } else {
       authClient.signIn.social({
         provider: 'google',
         callbackURL: '/google-signin/success',
+      }).catch((error) => {
+        // Send error message to the opener window
+        if (window.opener) {
+          window.opener.postMessage(
+            {
+              type: 'google-signin-error',
+              message: error?.message || 'Authentication failed'
+            },
+            window.location.origin
+          );
+
+          // Close this popup after a short delay
+          setTimeout(() => {
+            window.close();
+          }, 1000);
+        }
       });
     }
   }, [session, router]);
