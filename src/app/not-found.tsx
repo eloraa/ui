@@ -1,4 +1,4 @@
-import { StickerCanvas } from '@/components/footer/canvas';
+import { StickerCanvas } from '@/components/homepage/footer/canvas';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/ui/logo';
 import { Link } from '@/lib/router-events';

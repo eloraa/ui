@@ -1,6 +1,6 @@
 import { Link } from '@/lib/router-events';
-import { Logo } from '../ui/logo';
-import { Button } from '../ui/button';
+import { Logo } from '../../ui/logo';
+import { Button } from '../../ui/button';
 
 export const Header = () => {
   return (

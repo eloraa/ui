@@ -1,13 +1,13 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import { Logo } from '../ui/logo';
-import { Button } from '../ui/button';
+// import dynamic from 'next/dynamic';
+import { Logo } from '../../ui/logo';
+import { Button } from '../../ui/button';
 import { Link } from '@/lib/router-events';
 
-const StickerCanvas = dynamic(() => import('./canvas').then(mod => ({ default: mod.StickerCanvas })), {
-  ssr: false,
-});
+// const StickerCanvas = dynamic(() => import('./canvas').then(mod => ({ default: mod.StickerCanvas })), {
+//   ssr: false,
+// });
 
 export const Footer = () => {
   return (
@@ -40,18 +40,16 @@ export const Footer = () => {
             </li>
             <li className="pr-4 py-3 pl-0 ">
               <p>
-                &copy;Developed by{' '}
-                <a href="https://github.com/eloraa" className="text-accent transition-colors hover:text-foreground">
-                  Elora
+                &copy;2026{' '}
+                <a href="https://uui.app" className="text-accent transition-colors hover:text-foreground">
+                  UUI
                 </a>
               </p>
             </li>
           </ul>
         </div>
       </div>
-      <div className="absolute inset-0 pointer-events-none">
-        {/* <StickerCanvas /> */}
-      </div>
+      <div className="absolute inset-0 pointer-events-none">{/* <StickerCanvas /> */}</div>
     </footer>
   );
 };

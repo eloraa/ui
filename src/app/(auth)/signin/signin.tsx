@@ -13,6 +13,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { authClient } from '@/lib/client/auth';
+import Link from 'next/link';
 
 type ViewState = 'default' | 'email-form' | 'passkey-processing' | 'google-processing';
 
@@ -143,7 +144,9 @@ export const Signin = () => {
           </button>
         )}
         <div>
-          <Logo className="text-accent size-10" />
+          <Link href="/">
+            <Logo className="text-accent size-10" />
+          </Link>
         </div>
       </div>
       <motion.div

@@ -1,5 +1,5 @@
-import { Banner } from '@/components/banner/banner';
-import { Features } from '@/components/banner/features';
+import { Banner } from '@/components/homepage/banner/banner';
+import { Features } from '@/components/homepage/banner/features';
 
 export default function Home() {
   return (
