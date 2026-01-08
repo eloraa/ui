@@ -3,8 +3,8 @@ import { Features } from '@/components/homepage/banner/features';
 import { auth } from '@/lib/server/auth';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-
-export default async function Home() {
+import { Suspense } from 'react';
+const Redirect = async () => {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -12,10 +12,18 @@ export default async function Home() {
   if (session) {
     return redirect('/discover/screens');
   }
+
+  return null;
+};
+
+export default async function HomePage() {
   return (
     <main className="bg-background">
       <Banner />
       <Features />
+      <Suspense>
+        <Redirect />
+      </Suspense>
     </main>
   );
 }
