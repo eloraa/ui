@@ -14,6 +14,7 @@ import { z } from 'zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { authClient } from '@/lib/client/auth';
 import Link from 'next/link';
+import { OneTapPrompt } from './onetap-prompt';
 
 type ViewState = 'default' | 'email-form' | 'passkey-processing' | 'google-processing';
 
@@ -105,7 +106,7 @@ export const Signin = () => {
     const newWindow = window.open('/google-signin', 'Google Sign In', `width=${400 / systemZoom},height=${650 / systemZoom},top=${top},left=${left}`);
 
     window.onLoginSuccess = () => {
-      window.location.href = '/dashboard';
+      window.location.href = '/discover';
       newWindow?.close();
     };
 
@@ -116,7 +117,7 @@ export const Signin = () => {
         if (newWindow.closed) {
           clearInterval(checkWindowClosed);
           // Check if login was successful or user just closed the window
-          if (window.location.pathname !== '/dashboard') {
+          if (window.location.pathname.startsWith('/discover')) {
             setGoogleError('Authentication cancelled or failed');
           }
         }
@@ -134,6 +135,7 @@ export const Signin = () => {
 
   return (
     <div className="w-full md:max-w-sm md:bg-popover p-4 rounded-2xl">
+      <OneTapPrompt />
       <div className="flex items-center justify-center py-6 relative">
         {(viewState === 'email-form' || viewState === 'passkey-processing' || viewState === 'google-processing') && (
           <button

@@ -1,6 +1,9 @@
 import { Link } from '@/lib/router-events';
 import { Logo } from '../../ui/logo';
-import { Button } from '../../ui/button';
+import { AuthButton } from './auth-button';
+import { Suspense } from 'react';
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 
 export const Header = () => {
   return (
@@ -11,9 +14,15 @@ export const Header = () => {
           <span className="sr-only">UI</span>
         </Link>
 
-        <Button size="lg" variant="outline" className="bg-transparent dark:bg-transparent rounded-full text-sm h-9 px-3" asChild>
-          <Link href="/signin">Sign in</Link>
-        </Button>
+        <Suspense
+          fallback={
+            <Button variant="ghost" size="icon-lg" className="size-9" disabled>
+              <Spinner className="size-4.5" />
+            </Button>
+          }
+        >
+          <AuthButton />
+        </Suspense>
       </div>
     </header>
   );

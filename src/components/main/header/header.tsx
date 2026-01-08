@@ -1,6 +1,10 @@
 import { Logo } from '@/components/ui/logo';
 import Link from 'next/link';
 import { ThemeToggler } from '../theme/theme-toggler';
+import { UserDropdown } from './user-dropdown';
+import { Suspense } from 'react';
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 
 export const Header = () => {
   return (
@@ -20,8 +24,17 @@ export const Header = () => {
             </li>
           </ul>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <ThemeToggler />
+          <Suspense
+            fallback={
+              <Button variant="ghost" size="icon-lg" className="size-9" disabled>
+                <Spinner className="size-4.5" />
+              </Button>
+            }
+          >
+            <UserDropdown />
+          </Suspense>
         </div>
       </div>
     </header>

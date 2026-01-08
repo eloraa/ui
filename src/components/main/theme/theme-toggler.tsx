@@ -10,7 +10,7 @@ export const ThemeToggler = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-lg" className="rounded-full cursor-pointer">
+        <Button variant="ghost" size="icon-lg" className="rounded-full cursor-pointer size-9">
           {theme === 'light' && <SunIcon className="size-4.5" />}
           {theme === 'dark' && <EclipseIcon className="size-4.5" />}
         </Button>
