@@ -37,9 +37,9 @@ export default function NotFound() {
             </li>
             <li className="pr-4 py-3 pl-0 ">
               <p>
-                &copy;Developed by{' '}
-                <a href="https://github.com/eloraa" className="text-accent transition-colors hover:text-foreground">
-                  Elora
+                &copy;2026{' '}
+                <a href="https://uui.app" className="text-accent transition-colors hover:text-foreground">
+                  UUI
                 </a>
               </p>
             </li>

@@ -12,10 +12,10 @@ export const AuthButton = async () => {
   if (session) {
     return (
       <div className="flex items-center gap-3">
-        <UserDropdown />
         <Button size="lg" className="rounded-full text-sm h-9 px-3" asChild>
-          <Link href="/discover/screens">Discover</Link>
+          <Link href="/discover/components">Discover</Link>
         </Button>
+        <UserDropdown />
       </div>
     );
   }

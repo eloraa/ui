@@ -11,7 +11,7 @@ export default function GooglLogin() {
 
   useEffect(() => {
     if (session) {
-      router.push('/discover/screens');
+      router.push('/discover/components');
     } else {
       authClient.signIn.social({
         provider: 'google',

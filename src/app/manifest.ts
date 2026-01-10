@@ -5,7 +5,7 @@ import { cookies } from 'next/headers';
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const cookieStore = await cookies();
   const { theme } = getTheme({ cookies: cookieStore });
-  const color = theme === 'dark' ? '#141414' : '#f7f7f4';
+  const color = theme === 'dark' ? '#14120b' : '#f7f7f4';
 
   return {
     name: 'UI',

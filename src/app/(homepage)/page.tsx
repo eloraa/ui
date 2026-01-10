@@ -10,7 +10,7 @@ const Redirect = async () => {
   });
 
   if (session) {
-    return redirect('/discover/screens');
+    return redirect('/discover/components');
   }
 
   return null;

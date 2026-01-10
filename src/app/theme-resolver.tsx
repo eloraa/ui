@@ -36,7 +36,7 @@ export const ThemeResolver = () => {
   }, [initialized, setTheme, setInitialized]);
 
   return (
-    <script>{`!function(){function e(e){let t="; "+document.cookie,l=t.split("; "+e+"=");return 2===l.length?l.pop().split(";").shift():null}let t=e("selectedTheme"),l=e("theme"),m=l||"light";"system"===t?m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light":("dark"===t||"light"===t)&&(m=t),document.documentElement.classList.remove("light","dark"),document.documentElement.classList.add(m),document.documentElement.style.colorScheme=m;let c="dark"===m?"#141414":"#f7f7f4",r=document.querySelector('meta[name="theme-color"]');r||((r=document.createElement("meta")).setAttribute("name","theme-color"),document.head.appendChild(r)),r.setAttribute("content",c);let a=document.querySelector('meta[name="color-scheme"]');a||((a=document.createElement("meta")).setAttribute("name","color-scheme"),document.head.appendChild(a)),a.setAttribute("content",m)}();`}</script>
+    <script>{`!function(){function e(e){let t="; "+document.cookie,l=t.split("; "+e+"=");return 2===l.length?l.pop().split(";").shift():null}let t=e("selectedTheme"),l=e("theme"),m=l||"light";"system"===t?m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light":("dark"===t||"light"===t)&&(m=t),document.documentElement.classList.remove("light","dark"),document.documentElement.classList.add(m),document.documentElement.style.colorScheme=m;let c="dark"===m?"#14120b":"#f7f7f4",r=document.querySelector('meta[name="theme-color"]');r||((r=document.createElement("meta")).setAttribute("name","theme-color"),document.head.appendChild(r)),r.setAttribute("content",c);let a=document.querySelector('meta[name="color-scheme"]');a||((a=document.createElement("meta")).setAttribute("name","color-scheme"),document.head.appendChild(a)),a.setAttribute("content",m)}();`}</script>
     // <script>
     //   {`
     //     (function() {
@@ -69,7 +69,7 @@ export const ThemeResolver = () => {
     //       document.documentElement.style.colorScheme = theme;
 
     //       // Set theme-color meta tag
-    //       const color = theme === 'dark' ? '#141414' : '#f7f7f4';
+    //       const color = theme === 'dark' ? '#14120b' : '#f7f7f4';
     //       let themeColorMeta = document.querySelector('meta[name="theme-color"]');
     //       if (!themeColorMeta) {
     //         themeColorMeta = document.createElement('meta');

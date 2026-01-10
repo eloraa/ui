@@ -6,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function Discover() {
-  return redirect('/discover/screens');
+  return redirect('/discover/components');
 }

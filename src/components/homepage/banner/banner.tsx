@@ -15,7 +15,7 @@ export const Banner = () => {
 
           <div className="flex items-center justify-center gap-4 pt-12">
             <Button size="lg" className="text-base px-4 rounded-full h-11 active:scale-95" asChild>
-              <Link href="/signin">Get started for free</Link>
+              <Link href="/discover/components">Get started for free</Link>
             </Button>
           </div>
         </div>

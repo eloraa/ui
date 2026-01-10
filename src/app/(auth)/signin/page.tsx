@@ -13,7 +13,7 @@ const SignInComponent = async () => {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
-  if (session) redirect('/discover/screens');
+  if (session) redirect('/discover/components');
   return (
     <main className="h-svh flex items-center justify-center">
       <Signin />

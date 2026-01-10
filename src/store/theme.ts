@@ -16,7 +16,7 @@ const applyTheme = (theme: 'light' | 'dark') => {
   document.documentElement.classList.add(theme);
   document.documentElement.style.colorScheme = theme;
 
-  const color = theme === 'dark' ? '#141414' : '#f7f7f4';
+  const color = theme === 'dark' ? '#14120b' : '#f7f7f4';
   const colorScheme = theme;
 
   let themeColorMeta = document.querySelector('meta[name="theme-color"]');
