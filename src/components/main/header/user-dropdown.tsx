@@ -38,11 +38,11 @@ export const UserDropdown = async () => {
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent collisionPadding={10} className="p-0 bg-popover/95 backdrop-blur-2xl saturate-150 w-[240px] rounded-[24px] shadow-xl shadow-foreground/5">
+      <DropdownMenuContent collisionPadding={10} className="p-0 bg-popover/85 backdrop-blur-2xl saturate-150 w-[240px] rounded-[24px] shadow-xl shadow-foreground/5">
         <div className="px-4 pt-3 pb-2">
           <div className="flex flex-col">
             <div className="min-w-0 truncate">{session.user.name}</div>
-            <div className="min-w-0 truncate text-sm text-foreground/60">{session.user.email}</div>
+            <div className="min-w-0 truncate text-sm text-foreground/60">{session.user.username ?? session.user.email}</div>
           </div>
         </div>
         <DropdownMenuSeparator className="bg-foreground/5" />

@@ -15,7 +15,7 @@ export const ThemeToggler = () => {
           {theme === 'dark' && <EclipseIcon className="size-4.5" />}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="rounded-[20px] bg-popover/95 backdrop-blur-2xl saturate-150 p-1.5 w-[150px]">
+      <DropdownMenuContent className="rounded-[20px] bg-popover/85 backdrop-blur-2xl saturate-150 p-1.5 w-[150px]">
         <DropdownMenuRadioGroup value={selectedTheme} onValueChange={val => setTheme(val as Theme)}>
           <DropdownMenuRadioItem className="rounded-[13.5px] h-9" value="light" disabled={!initialized}>
             <SunIcon /> Light
