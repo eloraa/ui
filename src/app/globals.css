@@ -52,6 +52,17 @@
 
   --color-muted-active: var(--muted-active);
   --color-muted-active-foreground: var(--muted-active-foreground);
+
+  --animation-shimmer: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .light,

@@ -1,5 +1,6 @@
 import { CollectionPlaceholder } from '@/components/homepage/banner/examples/collection-placeholder';
 import { EditProfile } from '@/components/main/profile/edit-profile';
+import { ProfileSkeleton } from '@/components/skeletons/profile-skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { auth } from '@/lib/server/auth';
 import { Metadata } from 'next';
@@ -63,7 +64,7 @@ const Profile = async () => {
 
 export default async function ProfilePage() {
   return (
-    <Suspense>
+    <Suspense fallback={<ProfileSkeleton />}>
       <Profile />
     </Suspense>
   );
