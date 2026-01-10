@@ -1,3 +1,4 @@
+import { CollectionPlaceholder } from '@/components/homepage/banner/examples/collection-placeholder';
 import { EditProfile } from '@/components/main/profile/edit-profile';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { auth } from '@/lib/server/auth';
@@ -40,6 +41,19 @@ const Profile = async () => {
 
           <div className="mt-6">
             <EditProfile user={user} />
+          </div>
+        </div>
+
+        <div className="py-16">
+          <div className="flex items-center justify-center">
+            <div className="text-center space-y-6 w-full">
+              <div className="w-full">
+                <CollectionPlaceholder />
+              </div>
+              <div>
+                <div className="font-semibold md:text-lg">No collections</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
