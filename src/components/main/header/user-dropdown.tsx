@@ -8,7 +8,7 @@ import { headers } from 'next/headers';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Settings03Icon } from '@hugeicons/core-free-icons';
+import { Home02Icon, Settings03Icon } from '@hugeicons/core-free-icons';
 
 export const UserDropdown = async () => {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -48,8 +48,19 @@ export const UserDropdown = async () => {
         <DropdownMenuSeparator className="bg-foreground/5" />
         <div className="px-1.5">
           <DropdownMenuItem className="cursor-pointer h-9 rounded-[13.5px] dark:focus:bg-foreground/5" asChild>
+            <Link href="/home">
+              <div className="p-px">
+                <HugeiconsIcon icon={Home02Icon} className="size-4.5! text-foreground/60" />
+              </div>
+              Home
+            </Link>
+          </DropdownMenuItem>
+        </div>
+        <DropdownMenuSeparator className="bg-foreground/5" />
+        <div className="px-1.5">
+          <DropdownMenuItem className="cursor-pointer h-9 rounded-[13.5px] dark:focus:bg-foreground/5" asChild>
             <Link href="/profile">
-              <UserIcon className="size-5! text-foreground/60" />
+              <UserIcon className="size-5! text-foreground/60" strokeWidth={1.5} />
               Profile
             </Link>
           </DropdownMenuItem>
@@ -66,7 +77,7 @@ export const UserDropdown = async () => {
         <div className="px-1.5 pb-1.5">
           <DropdownMenuItem className="cursor-pointer h-9 rounded-[13.5px] dark:focus:bg-foreground/5" asChild>
             <Link href="/signout">
-              <LogOutIcon className="size-4.5! text-foreground/60" />
+              <LogOutIcon className="size-4.5! text-foreground/60" strokeWidth={1.5} />
               Sign Out
             </Link>
           </DropdownMenuItem>
