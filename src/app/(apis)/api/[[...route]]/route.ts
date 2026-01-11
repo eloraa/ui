@@ -1,17 +1,8 @@
-import { HTTP_STATUS } from '@/constant/http-status';
-import { METADATA } from '@/constant/metadata';
-import { Hono } from 'hono';
+import { base } from '@/backend';
 import { handle } from 'hono/vercel';
 
-const app = new Hono().basePath('/api');
-
-app.notFound(c => {
-  return c.json({
-    code: HTTP_STATUS.NOT_FOUND,
-    message: 'Not found',
-    v: METADATA.version,
-  });
-});
-
-export const GET = handle(app);
-export const POST = handle(app);
+export const GET = handle(base);
+export const POST = handle(base);
+export const PUT = handle(base);
+export const DELETE = handle(base);
+export const PATCH = handle(base);
