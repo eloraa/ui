@@ -18,6 +18,10 @@ export const updateUserImage = {
       const arrayBuffer = await image.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
 
+      if (buffer.length === 0) {
+        throw new ApiError(400, 'Invalid image file');
+      }
+
       const resizedBuffer = await sharp(buffer)
         .resize(110, 110, {
           fit: 'cover',
