@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { IBM_Plex_Mono, Inter } from 'next/font/google';
 import './globals.css';
 import { ThemeResolver } from './theme-resolver';
+import { Toaster } from '@/components/ui/sonner';
 
 const inter = Inter({
   variable: '--font-sans',
@@ -30,6 +31,7 @@ export default function RootLayout({
         <div style={{ display: 'contents' }}>
           <ThemeResolver />
           {children}
+          <Toaster />
         </div>
       </body>
     </html>
