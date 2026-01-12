@@ -1,3 +1,4 @@
+import { Sidebar } from '@/components/dashboard/sidebar/sidebar';
 import { auth } from '@/lib/server/auth';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
@@ -21,10 +22,15 @@ export default async function AdminLayout({
 }>) {
   return (
     <>
-      {children}
-      <Suspense>
-        <Dashboard>{children}</Dashboard>
-      </Suspense>
+      <style>{`html,body{height:100%;overflow:hidden}`}</style>
+      <main className="h-full overflow-hidden flex">
+        <Suspense>
+          <Dashboard>
+            <Sidebar />
+            <div className="w-full overflow-auto min-w-0">{children}</div>
+          </Dashboard>
+        </Suspense>
+      </main>
     </>
   );
 }
