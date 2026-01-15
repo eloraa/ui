@@ -1,3 +1,3 @@
-import { db } from './db';
+import { db, dbInteractive } from './db';
 
-export { db };
+export { db, dbInteractive };
