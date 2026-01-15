@@ -24,7 +24,7 @@ export const adminBrands = {
           data: result,
         });
       } catch (error) {
-        console.log(error);
+        console.error('Failed to create brand:', error);
         throw new ApiError(500, 'Failed to create brand');
       }
     });
