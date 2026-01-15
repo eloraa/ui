@@ -3,6 +3,7 @@ import { auth } from '@/lib/server/auth';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
+import { QueryProvider } from './providers';
 const Dashboard = async ({
   children,
 }: Readonly<{
@@ -24,12 +25,14 @@ export default async function AdminLayout({
     <>
       <style>{`html,body{height:100%;overflow:hidden}`}</style>
       <main className="h-full overflow-hidden flex">
-        <Suspense>
-          <Dashboard>
-            <Sidebar />
-            <div className="w-full overflow-auto min-w-0">{children}</div>
-          </Dashboard>
-        </Suspense>
+        <QueryProvider>
+          <Suspense>
+            <Dashboard>
+              <Sidebar />
+              <div className="w-full overflow-auto min-w-0">{children}</div>
+            </Dashboard>
+          </Suspense>
+        </QueryProvider>
       </main>
     </>
   );

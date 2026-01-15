@@ -37,7 +37,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         ),
       }}
       toastOptions={{
-        className: cn('!text-base backdrop-blur-2xl rounded-full! h-16! px-4! bg-popover/80! *:data-icon:size-7!'),
+        className: cn('!text-base backdrop-blur-2xl rounded-full! h-16! px-4! bg-popover/80! *:data-icon:size-9!'),
         actionButtonStyle: { color: 'var(--muted-foreground)', background: 'var(--muted)' },
       }}
       style={
