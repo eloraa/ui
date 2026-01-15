@@ -138,7 +138,7 @@ export function useUpdateKeyword() {
             pages: oldData.pages.map(page => ({
               ...page,
               data: page.data.map(keyword =>
-                keyword.id === variables.id ? { ...keyword, value: variables.payload.value } : keyword
+                keyword.id === variables.id ? { ...keyword, ...data.data } : keyword
               ),
             })),
           };
