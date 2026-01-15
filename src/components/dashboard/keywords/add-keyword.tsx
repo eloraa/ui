@@ -10,6 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Spinner } from '@/components/ui/spinner';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { PlusIcon } from 'lucide-react';
+import { toast } from 'sonner';
 import { useCreateKeyword } from '@/api/admin/keywords';
 
 const formSchema = z.object({
@@ -32,6 +33,7 @@ export const AddKeyword = () => {
       { value: data.value.trim() },
       {
         onSuccess: () => {
+          toast.success('Keyword created');
           form.reset();
           setOpen(false);
         },

@@ -23,7 +23,8 @@ export const adminBrands = {
           success: true,
           data: result,
         });
-      } catch {
+      } catch (error) {
+        console.log(error);
         throw new ApiError(500, 'Failed to create brand');
       }
     });

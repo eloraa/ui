@@ -57,8 +57,16 @@ const KeywordItem = ({ keyword }: { keyword: Keyword }) => {
   };
 
   const onSubmit = (data: EditFormValues) => {
+    const newValue = data.value.trim();
+
+    // Skip if value unchanged
+    if (newValue === keyword.value) {
+      setOpenPopover(null);
+      return;
+    }
+
     updateKeyword(
-      { id: keyword.id, payload: { value: data.value.trim() } },
+      { id: keyword.id, payload: { value: newValue } },
       {
         onSuccess: () => {
           toast.success('Keyword updated');

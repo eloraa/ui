@@ -13,19 +13,20 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { FocusIcon, PlusIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCreateBrand } from '@/api/admin/brands';
+import { KeywordSelector } from '@/components/dashboard/keywords/keyword-selector';
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 const formSchema = z.object({
   name: z.string().min(1, 'Brand name is required').max(255, 'Brand name is too long'),
-  website: z.string().url('Invalid website URL').optional().or(z.literal('')),
+  website: z.url('Invalid website URL').optional().or(z.literal('')),
   image: z
     .instanceof(File)
     .refine(file => file.size <= MAX_IMAGE_SIZE, 'Max file size is 5MB')
     .refine(file => ACCEPTED_IMAGE_TYPES.includes(file.type), 'Only .jpg, .jpeg, .png and .webp formats are supported'),
-  category: z.string().min(1, 'Category is required'), // Temporary as string, will need multi-select later
-  keywords: z.string().optional(), // Temporary as string, will need multi-select later
+  category: z.array(z.number()).min(1, 'At least one category is required'),
+  keywords: z.array(z.number()),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -41,8 +42,8 @@ export const AddBrand = () => {
     defaultValues: {
       name: '',
       website: '',
-      category: '',
-      keywords: '',
+      category: [],
+      keywords: [],
     },
   });
 
@@ -78,25 +79,13 @@ export const AddBrand = () => {
   };
 
   const onSubmit = (data: FormValues) => {
-    // Parse category and keywords (temporary, will need proper multi-select)
-    const categoryIds = data.category
-      .split(',')
-      .map(id => parseInt(id.trim()))
-      .filter(id => !isNaN(id));
-    const keywordIds = data.keywords
-      ? data.keywords
-          .split(',')
-          .map(id => parseInt(id.trim()))
-          .filter(id => !isNaN(id))
-      : [];
-
     mutate(
       {
         name: data.name,
         website: data.website || undefined,
         image: data.image,
-        category: categoryIds,
-        keywords: keywordIds,
+        category: data.category,
+        keywords: data.keywords,
       },
       {
         onSuccess: () => {
@@ -182,9 +171,9 @@ export const AddBrand = () => {
               name="category"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Category IDs (comma-separated)</FormLabel>
+                  <FormLabel>Categories</FormLabel>
                   <FormControl>
-                    <Input placeholder="1,2,3" disabled={isPending} {...field} />
+                    <KeywordSelector value={field.value} onChange={field.onChange} disabled={isPending} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -196,9 +185,9 @@ export const AddBrand = () => {
               name="keywords"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Keyword IDs (optional, comma-separated)</FormLabel>
+                  <FormLabel>Keywords (optional)</FormLabel>
                   <FormControl>
-                    <Input placeholder="1,2,3" disabled={isPending} {...field} />
+                    <KeywordSelector value={field.value} onChange={field.onChange} disabled={isPending} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

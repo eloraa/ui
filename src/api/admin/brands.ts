@@ -9,8 +9,12 @@ export async function createBrand(payload: CreateBrandPayload): Promise<CreateBr
   formData.append('name', payload.name);
   if (payload.website) formData.append('website', payload.website);
   formData.append('image', payload.image);
-  formData.append('category', JSON.stringify(payload.category));
-  if (payload.keywords) formData.append('keywords', JSON.stringify(payload.keywords));
+
+  // Append array items individually so Hono can parse them as arrays
+  payload.category.forEach(cat => formData.append('category', cat.toString()));
+  if (payload.keywords && payload.keywords.length > 0) {
+    payload.keywords.forEach(kw => formData.append('keywords', kw.toString()));
+  }
 
   const response = await api.post('/api/v1/admin/brands', {
     body: formData,

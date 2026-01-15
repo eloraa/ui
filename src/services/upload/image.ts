@@ -19,7 +19,7 @@ export async function uploadImage(image: File, fileName: string) {
   }
 
   return {
-    url: uploadResult.data.url,
+    url: uploadResult.data.ufsUrl,
     key: uploadResult.data.key,
     name: uploadResult.data.name,
     size: uploadResult.data.size,
