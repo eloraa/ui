@@ -92,6 +92,7 @@ export const AddBrand = () => {
           toast.success('Brand created');
           form.reset();
           setImagePreview(null);
+          if (fileInputRef.current) fileInputRef.current.value = '';
           setOpen(false);
         },
         onError: error => {
