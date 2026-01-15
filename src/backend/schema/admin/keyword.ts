@@ -11,3 +11,15 @@ export const updateKeywordSchema = z.object({
 });
 
 export type UpdateKeywordInput = z.infer<typeof updateKeywordSchema>;
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
+const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+
+export const uploadImageSchema = z.object({
+  image: z
+    .instanceof(File)
+    .refine(file => file.size <= MAX_IMAGE_SIZE, 'Max file size is 5MB')
+    .refine(file => ACCEPTED_IMAGE_TYPES.includes(file.type), 'Only .jpg, .jpeg, .png and .webp formats are supported'),
+});
+
+export type UploadImageInput = z.infer<typeof uploadImageSchema>;

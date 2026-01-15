@@ -13,6 +13,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { CopyIcon, PencilIcon, TrashIcon } from '@phosphor-icons/react/dist/ssr';
 import { toast } from 'sonner';
 import { useInfiniteKeywordsList, useUpdateKeyword, useDeleteKeyword, type Keyword } from '@/api/admin/keywords';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const editFormSchema = z.object({
   value: z.string().min(1, 'Keyword is required').max(255, 'Keyword is too long'),
@@ -163,8 +164,13 @@ export const KeywordList = () => {
 
   if (isLoading) {
     return (
-      <div className="h-full w-full flex items-center justify-center">
-        <Spinner className="size-6" />
+      <div className="h-full w-full">
+        <div className="py-2 space-y-1 px-3 w-full">
+          <Skeleton className="w-full h-7" />
+          <Skeleton className="w-full h-7" />
+          <Skeleton className="w-full h-7" />
+          <Skeleton className="w-full h-7" />
+        </div>
       </div>
     );
   }
