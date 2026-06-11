@@ -18,3 +18,11 @@ export interface CreateBrandResponse {
   success: boolean;
   data: Brand;
 }
+
+export interface UpdateBrandPayload {
+  name?: string;
+  website?: string | null;
+  image?: File;
+  category?: number[];
+  keywords?: number[];
+}

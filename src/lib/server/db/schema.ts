@@ -1,4 +1,4 @@
-import { pgTable, pgEnum, text, integer, bigint, index, uniqueIndex } from 'drizzle-orm/pg-core';
+import { pgTable, pgEnum, text, integer, bigint, timestamp, index, uniqueIndex } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 import { account, accountRelations, passkey, passkeyRelations, session, sessionRelations, twoFactor, twoFactorRelations, user, userRelations, verification } from './auth-schema';
 
@@ -58,6 +58,36 @@ export const brand = pgTable(
   ]
 );
 
+export const component = pgTable(
+  'component',
+  {
+    id: bigint('id', { mode: 'number' }).generatedAlwaysAsIdentity().primaryKey(),
+    title: text('title').notNull(),
+    slug: text('slug').notNull().unique(),
+    brandId: bigint('brand_id', { mode: 'number' }).references(() => brand.id, { onDelete: 'set null' }),
+    images: text('images').array().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  table => [
+    uniqueIndex('component_slug_idx').on(table.slug),
+    index('component_brand_idx').on(table.brandId),
+  ]
+);
+
+export const componentRelations = relations(component, ({ one, many }) => ({
+  brand: one(brand, {
+    fields: [component.brandId],
+    references: [brand.id],
+  }),
+  entityKeywords: many(entityKeyword),
+}));
+
+export const brandRelations = relations(brand, ({ many }) => ({
+  components: many(component),
+  entityKeywords: many(entityKeyword),
+}));
+
 export const schema = {
   user,
   session,
@@ -68,6 +98,7 @@ export const schema = {
   keyword,
   entityKeyword,
   brand,
+  component,
   userRelations,
   sessionRelations,
   accountRelations,
@@ -75,6 +106,8 @@ export const schema = {
   passkeyRelations,
   keywordRelations,
   entityKeywordRelations,
+  componentRelations,
+  brandRelations,
 };
 
 export { user, session, account, verification, twoFactor, passkey, userRelations, sessionRelations, accountRelations, twoFactorRelations, passkeyRelations };

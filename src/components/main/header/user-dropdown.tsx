@@ -3,12 +3,10 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Spinner } from '@/components/ui/spinner';
 import { auth } from '@/lib/server/auth';
-import { LogOutIcon, UserIcon } from 'lucide-react';
 import { headers } from 'next/headers';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { Home02Icon, Settings03Icon } from '@hugeicons/core-free-icons';
+import { GearSixIcon, HouseIcon, PersonSimpleIcon, SignOutIcon } from '@phosphor-icons/react/dist/ssr';
 
 export const UserDropdown = async () => {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -38,11 +36,11 @@ export const UserDropdown = async () => {
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent collisionPadding={10} className="p-0 bg-popover/85 backdrop-blur-2xl saturate-150 w-[240px] rounded-[24px] shadow-xl shadow-foreground/5">
+      <DropdownMenuContent collisionPadding={10} className="p-0 bg-popover/72 backdrop-blur-xl saturate-150 w-[240px] rounded-[24px] shadow-xl shadow-foreground/5">
         <div className="px-4 pt-3 pb-2">
           <div className="flex flex-col">
             <div className="min-w-0 truncate">{session.user.name}</div>
-            <div className="min-w-0 truncate text-sm text-foreground/60">{session.user.username ?? session.user.email}</div>
+            <div className="min-w-0 truncate text-sm text-foreground/60">@{session.user.username ?? session.user.email}</div>
           </div>
         </div>
         <DropdownMenuSeparator className="bg-foreground/5" />
@@ -50,7 +48,7 @@ export const UserDropdown = async () => {
           <DropdownMenuItem className="cursor-pointer h-9 rounded-[13.5px] dark:focus:bg-foreground/5" asChild>
             <Link href="/home">
               <div className="p-px">
-                <HugeiconsIcon icon={Home02Icon} className="size-4.5! text-foreground/60" />
+                <HouseIcon weight="bold" className="size-4.5! text-foreground/60" />
               </div>
               Home
             </Link>
@@ -60,15 +58,15 @@ export const UserDropdown = async () => {
         <div className="px-1.5">
           <DropdownMenuItem className="cursor-pointer h-9 rounded-[13.5px] dark:focus:bg-foreground/5" asChild>
             <Link href="/profile">
-              <UserIcon className="size-5! text-foreground/60" strokeWidth={1.5} />
+              <PersonSimpleIcon weight="bold" className="size-4.5! text-foreground/60" />
               Profile
             </Link>
           </DropdownMenuItem>
         </div>
         <div className="px-1.5">
           <DropdownMenuItem className="cursor-pointer h-9 rounded-[13.5px] dark:focus:bg-foreground/5" asChild>
-            <Link href="/settings/account">
-              <HugeiconsIcon icon={Settings03Icon} className="size-5! text-foreground/60" />
+            <Link href="/settings">
+              <GearSixIcon weight="bold" className="size-4.5! text-foreground/60" />
               Settings
             </Link>
           </DropdownMenuItem>
@@ -77,7 +75,7 @@ export const UserDropdown = async () => {
         <div className="px-1.5 pb-1.5">
           <DropdownMenuItem className="cursor-pointer h-9 rounded-[13.5px] dark:focus:bg-foreground/5" asChild>
             <Link href="/signout">
-              <LogOutIcon className="size-4.5! text-foreground/60" strokeWidth={1.5} />
+              <SignOutIcon className="size-4.5! text-foreground/60" weight="bold" />
               Sign Out
             </Link>
           </DropdownMenuItem>

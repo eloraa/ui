@@ -1,9 +1,13 @@
-import { Metadata } from 'next';
+import { InfiniteComponentGrid } from '@/components/main/discover/infinite-component-grid';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'Discover Beautiful Screens from Web Apps | UI',
 };
 
-export default function ScreensPage() {
-  return 'hi';
+export default function DiscoverComponentsPage() {
+  return (
+    <div className="container py-8">
+      <InfiniteComponentGrid />
+    </div>
+  );
 }

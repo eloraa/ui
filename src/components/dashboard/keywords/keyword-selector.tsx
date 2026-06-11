@@ -39,7 +39,7 @@ export function KeywordSelector({ value, onChange, disabled }: KeywordSelectorPr
     <div className="space-y-2">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button variant="secondary" role="combobox" aria-expanded={open} className="justify-between w-full h-10 px-3" disabled={disabled || isLoading}>
+          <Button variant="secondary" role="combobox" aria-expanded={open} className="justify-between w-full h-10 px-3 rounded-md" disabled={disabled || isLoading}>
             <span className="flex gap-1 items-center truncate">
               {isLoading ? (
                 <div className="flex gap-2 items-center">
@@ -59,8 +59,8 @@ export function KeywordSelector({ value, onChange, disabled }: KeywordSelectorPr
             <ChevronsUpDown className="ml-2 w-4 h-4 opacity-50 shrink-0" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="p-0 w-full bg-transparent border-0 rounded-[20px]" align="start">
-          <Command className="rounded-[20px]">
+        <PopoverContent className="p-0 w-full bg-transparent border-0 rounded-[18px]" align="start">
+          <Command className="rounded-[18px]">
             <CommandInput placeholder="Search keywords..." value={search} onValueChange={setSearch} />
             <CommandEmpty>
               {isLoading ? (
