@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { source } from '@/lib/server/fumadocs/source';
 import { fetchPublicComponentBySlug } from '@/api/public/components';
 import { FocusIcon } from 'lucide-react';
 import registryManifest from '@registry/manifest.json';
@@ -10,23 +9,21 @@ interface Props {
 }
 
 async function ComponentPreviewInner({ slug }: { slug: string }) {
-  const page = source.getPage([slug]);
-  const MDX = page?.data.body;
   const hasRegistryComponent = registryManifest.some(e => e.name === slug);
 
   let component;
   try {
     component = await fetchPublicComponentBySlug(slug);
   } catch {
-    if (!MDX && !hasRegistryComponent) notFound();
+    if (!hasRegistryComponent) notFound();
   }
 
   return (
     <div className="container py-8 max-w-5xl">
-      {(component || page) && (
+      {(component) && (
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold">{component?.title ?? page?.data.title}</h1>
-          {component?.brand && (
+          <h1 className="text-2xl font-semibold">{component.title}</h1>
+          {component.brand && (
             <div className="flex items-center gap-1.5 mt-1 text-sm text-muted-foreground">
               {component.brand.image && (
                 <img src={component.brand.image} alt={component.brand.name} className="size-5 rounded-full object-cover" />
@@ -47,22 +44,6 @@ async function ComponentPreviewInner({ slug }: { slug: string }) {
         </div>
       )}
 
-      {component && component.images.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-          {component.images.map((img, i) => (
-            <div key={i} className="aspect-video bg-muted rounded-2xl overflow-hidden">
-              <img src={img} alt={`${component.title} screenshot ${i + 1}`} className="size-full object-cover" />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {component && component.images.length === 0 && (
-        <div className="aspect-video bg-muted rounded-2xl flex items-center justify-center mb-8">
-          <FocusIcon className="size-10 text-muted-foreground/40" />
-        </div>
-      )}
-
       {hasRegistryComponent && (
         <div className="mb-8 border border-border rounded-2xl overflow-hidden">
           <iframe
@@ -73,10 +54,20 @@ async function ComponentPreviewInner({ slug }: { slug: string }) {
         </div>
       )}
 
-      {MDX && (
-        <article className="prose prose-neutral dark:prose-invert max-w-none">
-          <MDX />
-        </article>
+      {component && component.images.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {component.images.map((img, i) => (
+            <div key={i} className="aspect-video bg-muted rounded-2xl overflow-hidden">
+              <img src={img} alt={`${component.title} screenshot ${i + 1}`} className="size-full object-cover" />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {component && component.images.length === 0 && !hasRegistryComponent && (
+        <div className="aspect-video bg-muted rounded-2xl flex items-center justify-center">
+          <FocusIcon className="size-10 text-muted-foreground/40" />
+        </div>
       )}
     </div>
   );
@@ -93,10 +84,7 @@ function PreviewFallback() {
       <div className="animate-pulse space-y-4">
         <div className="h-8 w-1/3 bg-muted rounded" />
         <div className="h-5 w-1/4 bg-muted rounded" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="aspect-video bg-muted rounded-2xl" />
-          <div className="aspect-video bg-muted rounded-2xl" />
-        </div>
+        <div className="h-[400px] bg-muted rounded-2xl" />
       </div>
     </div>
   );

@@ -1,8 +1,8 @@
 [
   {
-    "name": "test-component",
+    "name": "test",
     "files": [
-      "components/test-component.tsx"
+      "components/test.tsx"
     ]
   }
 ]

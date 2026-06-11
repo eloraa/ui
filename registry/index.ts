@@ -8,8 +8,8 @@
 import React from 'react';
 
 export const registry: Record<string, React.LazyExoticComponent<React.ComponentType<unknown>>> = {
-  'test-component': React.lazy(async () => {
-    const mod = await import('./components/test-component');
+  'test': React.lazy(async () => {
+    const mod = await import('./components/test');
     const firstExport = Object.keys(mod).find(k => typeof mod[k] === 'function' || typeof mod[k] === 'object');
     return { default: (mod.default ?? mod[firstExport!]) as React.ComponentType<unknown> };
   }),
