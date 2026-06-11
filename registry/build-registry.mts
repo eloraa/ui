@@ -7,29 +7,34 @@ const componentsDir = path.join(__dirname, 'components');
 const indexPath = path.join(__dirname, 'index.ts');
 const manifestPath = path.join(__dirname, 'manifest.json');
 
-interface RegistryEntry {
-  name: string;
-  files: string[];
-}
-
 async function buildRegistry() {
-  const entries: RegistryEntry[] = [];
+  const allFiles = fs.readdirSync(componentsDir).filter(f => f.endsWith('.tsx') || f.endsWith('.ts'));
 
-  const files = fs.readdirSync(componentsDir).filter(f => f.endsWith('.tsx') || f.endsWith('.ts'));
+  // Main entries are .tsx files; group files that share the same prefix
+  const tsxFiles = allFiles.filter(f => f.endsWith('.tsx'));
+  const grouped = new Map<string, string[]>();
 
-  for (const file of files) {
-    const name = path.basename(file, path.extname(file));
-    entries.push({
-      name,
-      files: [`components/${file}`],
+  for (const mainFile of tsxFiles) {
+    const name = path.basename(mainFile, path.extname(mainFile));
+    const related = allFiles.filter(f => {
+      if (f === mainFile) return true;
+      const base = path.basename(f, path.extname(f));
+      return base.startsWith(name + '-');
     });
+    grouped.set(name, related);
   }
+
+  const entries = Array.from(grouped.entries()).map(([name, files]) => ({
+    name,
+    files: files.map(f => `components/${f}`),
+    mainFile: `${name}.tsx`,
+  }));
 
   // Generate React.lazy index
   const imports = entries
     .map(
       e => `  '${e.name}': React.lazy(async () => {
-    const mod = await import('./components/${path.basename(e.files[0], path.extname(e.files[0]))}');
+    const mod = await import('./components/${e.name}');
     const firstExport = Object.keys(mod).find(k => typeof mod[k] === 'function' || typeof mod[k] === 'object');
     return { default: (mod.default ?? mod[firstExport!]) as React.ComponentType<unknown> };
   })`,
@@ -53,10 +58,13 @@ ${imports},
   fs.writeFileSync(indexPath, indexContent, 'utf-8');
   console.log(`Generated registry/index.ts (${entries.length} entries)`);
 
-  // Generate manifest JSON
+  // Generate manifest JSON with inline source code
   const manifest = entries.map(e => ({
     name: e.name,
-    files: e.files,
+    files: e.files.map(f => ({
+      path: f,
+      content: fs.readFileSync(path.join(__dirname, f), 'utf-8'),
+    })),
   }));
 
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
