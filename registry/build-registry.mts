@@ -42,7 +42,7 @@ function parseFrontmatter(filePath: string): Frontmatter {
       if (value.startsWith('[') && value.endsWith(']')) {
         result[key] = value.slice(1, -1).split(',').map(v => v.trim().replace(/^['"]|['"]$/g, ''));
       } else {
-        result[key] = value;
+        result[key] = value.replace(/^['"]|['"]$/g, '');
       }
     }
 
