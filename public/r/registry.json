@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ui",
+  "homepage": "https://uui.app",
+  "items": [
+    {
+      "name": "sora-theme-picker",
+      "type": "registry:component",
+      "title": "Sora Theme Picker",
+      "files": [
+        {
+          "path": "uui/components/sora-theme-picker/dropdown-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "uui/components/sora-theme-picker/example.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

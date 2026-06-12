@@ -6,35 +6,59 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const componentsDir = path.join(__dirname, 'components');
 const indexPath = path.join(__dirname, 'index.ts');
 const manifestPath = path.join(__dirname, 'manifest.json');
+const publicRDir = path.join(__dirname, '..', 'public', 'r');
+
+interface Entry {
+  name: string;
+  files: string[];
+  mainFile: string;
+}
+
+const FILE_TYPE_MAP: Record<string, string> = {
+  tsx: 'registry:component',
+  ts: 'registry:lib',
+};
+
+function getFileType(filePath: string) {
+  const ext = path.extname(filePath).replace('.', '');
+  return FILE_TYPE_MAP[ext] ?? 'registry:file';
+}
+
+function titleFromName(name: string) {
+  return name
+    .split('-')
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
 
 async function buildRegistry() {
-  const allFiles = fs.readdirSync(componentsDir).filter(f => f.endsWith('.tsx') || f.endsWith('.ts'));
+  const entries: Entry[] = [];
 
-  // Main entries are .tsx files; group files that share the same prefix
-  const tsxFiles = allFiles.filter(f => f.endsWith('.tsx'));
-  const grouped = new Map<string, string[]>();
+  const dirs = fs.readdirSync(componentsDir, { withFileTypes: true });
 
-  for (const mainFile of tsxFiles) {
-    const name = path.basename(mainFile, path.extname(mainFile));
-    const related = allFiles.filter(f => {
-      if (f === mainFile) return true;
-      const base = path.basename(f, path.extname(f));
-      return base.startsWith(name + '-');
+  for (const dirent of dirs) {
+    if (!dirent.isDirectory()) continue;
+
+    const dirPath = path.join(componentsDir, dirent.name);
+    const fileNames = fs.readdirSync(dirPath).filter(f => f.endsWith('.tsx') || f.endsWith('.ts'));
+
+    if (fileNames.length === 0) continue;
+
+    const name = dirent.name;
+    const mainFile = fileNames.includes('preview.tsx') ? 'preview.tsx' : fileNames.includes('example.tsx') ? 'example.tsx' : fileNames.includes('index.tsx') ? 'index.tsx' : fileNames[0];
+
+    entries.push({
+      name,
+      files: fileNames.map(f => `components/${name}/${f}`),
+      mainFile: `components/${name}/${path.basename(mainFile, path.extname(mainFile))}`,
     });
-    grouped.set(name, related);
   }
-
-  const entries = Array.from(grouped.entries()).map(([name, files]) => ({
-    name,
-    files: files.map(f => `components/${f}`),
-    mainFile: `${name}.tsx`,
-  }));
 
   // Generate React.lazy index
   const imports = entries
     .map(
       e => `  '${e.name}': React.lazy(async () => {
-    const mod = await import('./components/${e.name}');
+    const mod = await import('./${e.mainFile}');
     const firstExport = Object.keys(mod).find(k => typeof mod[k] === 'function' || typeof mod[k] === 'object');
     return { default: (mod.default ?? mod[firstExport!]) as React.ComponentType<unknown> };
   })`,
@@ -58,7 +82,7 @@ ${imports},
   fs.writeFileSync(indexPath, indexContent, 'utf-8');
   console.log(`Generated registry/index.ts (${entries.length} entries)`);
 
-  // Generate manifest JSON with inline source code
+  // Generate manifest JSON
   const manifest = entries.map(e => ({
     name: e.name,
     files: e.files.map(f => ({
@@ -69,6 +93,54 @@ ${imports},
 
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf-8');
   console.log(`Generated registry/manifest.json (${entries.length} entries)`);
+
+  // Generate public/r/ JSON files (shadcn registry format)
+  fs.mkdirSync(publicRDir, { recursive: true });
+
+  const registryItems = entries.map(e => {
+    const files = e.files
+      .filter(f => path.basename(f) !== 'preview.tsx')
+      .map(f => ({
+        path: `uui/${f}`,
+        content: fs.readFileSync(path.join(__dirname, f), 'utf-8'),
+        type: getFileType(f),
+      }));
+
+    return {
+      name: e.name,
+      type: 'registry:component' as const,
+      title: titleFromName(e.name),
+      files,
+    };
+  });
+
+  // Individual component files
+  for (const item of registryItems) {
+    const itemFilePath = path.join(publicRDir, `${item.name}.json`);
+    const itemContent = {
+      $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+      ...item,
+    };
+    fs.writeFileSync(itemFilePath, JSON.stringify(itemContent, null, 2), 'utf-8');
+    console.log(`Generated public/r/${item.name}.json`);
+  }
+
+  // Main registry.json
+  const registryFilePath = path.join(publicRDir, 'registry.json');
+  const registryContent = {
+    $schema: 'https://ui.shadcn.com/schema/registry.json',
+    name: 'ui',
+    homepage: 'https://uui.app',
+    items: registryItems.map(({ files, ...rest }) => ({
+      ...rest,
+      files: files.map(f => ({
+        path: f.path,
+        type: f.type,
+      })),
+    })),
+  };
+  fs.writeFileSync(registryFilePath, JSON.stringify(registryContent, null, 2), 'utf-8');
+  console.log('Generated public/r/registry.json');
 }
 
 buildRegistry();

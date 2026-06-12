@@ -1,5 +1,3 @@
-'use client';
-
 import { Suspense } from 'react';
 import { registry } from '@registry/index';
 import { notFound } from 'next/navigation';

@@ -61,7 +61,6 @@ export const InfiniteComponentGrid = () => {
 
   const pages = data?.pages ?? [];
   const allComponents = pages.flatMap(p => p.data);
-  const total = pages[0]?.meta.total ?? 0;
 
   return (
     <div>

@@ -7,6 +7,10 @@ import { useMediaQuery } from '@/hooks/use-media-query';
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer';
 import { X, FileCode, Info } from 'lucide-react';
 import registryManifest from '@registry/manifest.json';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { CodeBlock } from '@/components/ui/codeblock';
+import { useTheme } from '@/store/theme';
 
 interface ComponentPreviewClientProps {
   slug: string;
@@ -22,55 +26,41 @@ function InfoPanelContent({ slug, children }: { slug: string; children: ReactNod
   const [tab, setTab] = useState<'info' | 'code'>('info');
   const [activeFile, setActiveFile] = useState(0);
   const entry = registryManifest.find(e => e.name === slug);
+  const codeFiles = (entry?.files ?? []).filter(f => !f.path.endsWith('preview.tsx'));
+  const { theme } = useTheme();
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between px-4 pt-4 pb-2 shrink-0">
-        <div className="flex gap-1 bg-muted rounded-lg p-0.5">
-          <button
-            onClick={() => setTab('info')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${tab === 'info' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
-          >
+      <div className="flex items-center justify-between px-4 pb-2 shrink-0">
+        <div className="flex gap-1 bg-muted rounded-xl p-1.5">
+          <Button size="lg" variant="secondary" onClick={() => setTab('info')} className={cn('rounded-lg h-9 px-4 dark:bg-muted', tab === 'info' && 'bg-card hover:bg-card/90 dark:bg-foreground/5')}>
             <Info className="size-3.5" />
             Info
-          </button>
-          <button
-            onClick={() => setTab('code')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${tab === 'code' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
-          >
+          </Button>
+          <Button size="lg" variant="secondary" onClick={() => setTab('code')} className={cn('rounded-lg h-9 px-4 dark:bg-muted', tab === 'code' && 'bg-card hover:bg-card/90 dark:bg-foreground/5')}>
             <FileCode className="size-3.5" />
             Code
-          </button>
+          </Button>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-4 pb-4">
-        {tab === 'info' && (
-          <div className="prose prose-neutral dark:prose-invert text-sm max-w-none">
-            {children}
-          </div>
-        )}
-        {tab === 'code' && entry?.files && (
+      <div className="flex-1 overflow-y-auto px-4 relative overflow-x-hidden md:pb-24">
+        {tab === 'info' && <div className="prose prose-neutral dark:prose-invert text-sm max-w-none">{children}</div>}
+        {tab === 'code' && codeFiles.length > 0 && (
           <div className="space-y-3">
-            <div className="flex flex-wrap gap-1">
-              {entry.files.map((f, i) => (
-                <button
-                  key={f.path}
-                  onClick={() => setActiveFile(i)}
-                  className={`flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium transition-colors ${
-                    activeFile === i
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                  }`}
-                >
+            <div className="flex flex-wrap sticky top-0 border-b bg-background z-10">
+              {codeFiles.map((f, i) => (
+                <Button variant="ghost" key={f.path} onClick={() => setActiveFile(i)} className={cn('rounded-none border-b-2 h-11', activeFile === i && 'border-b-accent')}>
                   <FileCode className="size-3" />
                   {f.path.split('/').pop()}
-                </button>
+                </Button>
               ))}
             </div>
-            <pre className="text-xs leading-relaxed bg-muted rounded-lg p-3 overflow-x-auto">
-              <code>{entry.files[activeFile].content}</code>
-            </pre>
+            <div className="overflow-auto code-wrapper px-2 relative">
+              <CodeBlock theme={theme === 'dark' ? 'vesper' : 'vitesse-light'} lang="tsx">
+                {codeFiles[activeFile].content}
+              </CodeBlock>
+            </div>
           </div>
         )}
       </div>
@@ -105,46 +95,19 @@ export const ComponentPreviewClient = ({ slug, title, brand, keywords, children 
   }, [fixedWidth]);
 
   return (
-    <div className="container py-8">
-      {title && (
-        <div className="mb-4">
-          <h1 className="text-2xl font-semibold">{title}</h1>
-          {brand && (
-            <div className="flex items-center gap-1.5 mt-1 text-sm text-muted-foreground">
-              {brand.image && <img src={brand.image} alt={brand.name} className="size-5 rounded-full object-cover" />}
-              <span>{brand.name}</span>
-            </div>
-          )}
-        </div>
-      )}
-
-      {keywords && keywords.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {keywords.map(kw => (
-            <span key={kw.id} className="text-xs px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">
-              {kw.name}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div className="flex gap-4">
-        <div ref={wrapperRef} className="relative rounded-xl overflow-hidden border flex-1 min-w-0" style={{ height: 'calc(100vh - 250px)' }}>
+    <div>
+      <div className="flex h-[calc(100svh-52px)] container">
+        <div ref={wrapperRef} className="relative rounded-xl overflow-hidden bg-card flex-1 min-w-0 h-[calc(100svh-8rem)] flex items-center justify-center">
           <div
             style={{
               width: fixedWidth ? `${fixedWidth}px` : '100%',
-              height: '100%',
-              margin: '0 auto',
+              height: fixedWidth && scale < 1 ? `${100 / scale}%` : '100%',
               transform: fixedWidth && scale < 1 ? `scale(${scale})` : undefined,
               transformOrigin: 'top center',
             }}
-            className="bg-background"
+            className="bg-card absolute inset-y-0"
           >
-            <iframe
-              src={`/preview/${slug}`}
-              className="size-full border-0"
-              title={`${slug} preview`}
-            />
+            <iframe src={`/preview/${slug}`} className="size-full border-0" title={`${slug} preview`} />
           </div>
         </div>
 
@@ -157,11 +120,8 @@ export const ComponentPreviewClient = ({ slug, title, brand, keywords, children 
               transition={{ duration: 0.2, ease: 'easeInOut' }}
               className="overflow-hidden shrink-0"
             >
-              <div style={{ width: PANEL_WIDTH }} className="h-full border border-border rounded-xl overflow-hidden bg-background relative">
-                <button
-                  onClick={() => setInfoOpen(false)}
-                  className="absolute top-4 right-4 z-10 text-muted-foreground hover:text-foreground transition-colors"
-                >
+              <div style={{ width: PANEL_WIDTH }} className="h-full overflow-hidden bg-background relative">
+                <button onClick={() => setInfoOpen(false)} className="absolute top-4 right-4 z-10 text-muted-foreground hover:text-foreground transition-colors">
                   <X className="size-4" />
                 </button>
                 <InfoPanelContent slug={slug}>{children}</InfoPanelContent>
@@ -175,10 +135,10 @@ export const ComponentPreviewClient = ({ slug, title, brand, keywords, children 
 
       <Drawer open={infoOpen && isMobile} onOpenChange={setInfoOpen} direction="bottom">
         <DrawerContent>
-          <DrawerHeader>
+          <DrawerHeader className="sr-only">
             <DrawerTitle>Information</DrawerTitle>
           </DrawerHeader>
-          <div className="px-4 pb-6 max-h-[70vh] overflow-y-auto">
+          <div className="px-0 pb-6 max-h-[70vh] overflow-y-auto pt-2">
             <InfoPanelContent slug={slug}>{children}</InfoPanelContent>
           </div>
         </DrawerContent>

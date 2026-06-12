@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { IBM_Plex_Mono, Inter } from 'next/font/google';
 import './globals.css';
-import { ThemeResolver } from './theme-resolver';
+import { ThemeResolver } from '../theme-resolver';
 import { Toaster } from '@/components/ui/sonner';
-import { RootProvider } from 'fumadocs-ui/provider/next';
 
 const inter = Inter({
   variable: '--font-sans',
@@ -30,11 +29,9 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${ibm_plex_mono.variable} antialiased`} suppressHydrationWarning>
       <body>
         <div style={{ display: 'contents' }}>
-          <RootProvider>
-            <ThemeResolver />
-            {children}
-            <Toaster />
-          </RootProvider>
+          <ThemeResolver />
+          {children}
+          <Toaster />
         </div>
       </body>
     </html>

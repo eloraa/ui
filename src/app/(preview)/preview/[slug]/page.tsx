@@ -7,11 +7,7 @@ interface Props {
 
 async function PreviewPageInner({ params }: Props) {
   const { slug } = await params;
-  return (
-    <div className="flex items-center justify-center min-h-dvh">
-      <RegistryRenderer name={slug} />
-    </div>
-  );
+  return <RegistryRenderer name={slug} />;
 }
 
 export default function PreviewPage({ params }: Props) {

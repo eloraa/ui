@@ -24,9 +24,9 @@ export const Header = () => {
         <div className="flex items-center gap-3">
           <ThemeToggler />
 
-          <Button variant="secondary" size="lg" className="rounded-full text-sm h-9 px-3" asChild>
+          {/* <Button variant="secondary" size="lg" className="rounded-full text-sm h-9 px-3" asChild>
             <Link href="/library/components">Library</Link>
-          </Button>
+          </Button> */}
 
           <Suspense
             fallback={
