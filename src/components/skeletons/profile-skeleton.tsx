@@ -1,5 +1,4 @@
 import { Skeleton } from '../ui/skeleton';
-import { CollectionSkeleton } from './collection-skeleton';
 
 export const ProfileSkeleton = () => {
   return (
@@ -19,24 +18,17 @@ export const ProfileSkeleton = () => {
         </div>
 
         <div className="py-16">
-          <div className="flex items-center justify-center">
-            <div className="text-center space-y-6 w-full">
-              <div className="w-full">
-                <div className="w-full grid md:grid-cols-4 gap-4">
-                  <div>
-                    <CollectionSkeleton />
-                  </div>
-                  <div className="max-md:hidden">
-                    <CollectionSkeleton />
-                  </div>
-                  <div className="max-md:hidden">
-                    <CollectionSkeleton />
-                  </div>
-                  <div className="max-md:hidden">
-                    <CollectionSkeleton />
+          <div className="space-y-6">
+            <Skeleton className="h-7 w-24" />
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <div key={i} className="flex flex-col overflow-hidden">
+                  <Skeleton className="aspect-square rounded-2xl" />
+                  <div className="p-3">
+                    <Skeleton className="h-4 w-3/4" />
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

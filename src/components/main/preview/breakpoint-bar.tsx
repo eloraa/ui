@@ -5,6 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { cn } from '@/lib/utils';
 import { CornersOutIcon, DeviceMobileSpeakerIcon, DeviceTabletSpeakerIcon, MonitorIcon } from '@phosphor-icons/react/dist/ssr';
 import { Info } from 'lucide-react';
+import { LibraryButton } from '@/components/main/discover/library-button';
 
 export type Breakpoint = 'responsive' | 'desktop' | 'tablet' | 'mobile';
 
@@ -27,9 +28,10 @@ interface BreakpointBarProps {
   onChange: (bp: Breakpoint) => void;
   infoOpen: boolean;
   onInfoToggle: () => void;
+  slug?: string;
 }
 
-export const BreakpointBar = ({ active, onChange, infoOpen, onInfoToggle }: BreakpointBarProps) => {
+export const BreakpointBar = ({ active, onChange, infoOpen, onInfoToggle, slug }: BreakpointBarProps) => {
   return (
     <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-0.5 bg-[#ededed]/72 dark:bg-popover/72 backdrop-blur-xl rounded-full px-1.5 h-14">
       <div className="flex items-center gap-0.5 pr-2 border-r border-border">
@@ -55,6 +57,8 @@ export const BreakpointBar = ({ active, onChange, infoOpen, onInfoToggle }: Brea
           );
         })}
       </div>
+
+      {slug && <LibraryButton slug={slug} />}
 
       <Tooltip>
         <TooltipTrigger asChild>

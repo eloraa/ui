@@ -41,13 +41,12 @@ export const InfiniteComponentGrid = () => {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <div key={i} className="rounded-2xl overflow-hidden border border-border">
-            <Skeleton className="aspect-4/3 rounded-none" />
-            <div className="p-3 space-y-2">
+      <div className="grid sm:grid-cols-4 md:grid-cols-5 gap-4">
+        {Array.from({ length: 10 }).map((_, i) => (
+          <div key={i} className="flex flex-col overflow-hidden">
+            <Skeleton className="aspect-square rounded-2xl" />
+            <div className="p-3">
               <Skeleton className="h-4 w-3/4" />
-              <Skeleton className="h-3 w-1/2" />
             </div>
           </div>
         ))}
@@ -64,7 +63,7 @@ export const InfiniteComponentGrid = () => {
 
   return (
     <div>
-      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
+      <div className="grid sm:grid-cols-4 md:grid-cols-5 gap-4">
         {allComponents.map(component => (
           <ComponentCard key={component.id} id={component.id} title={component.title} slug={component.slug} images={component.images} brand={component.brand} />
         ))}

@@ -131,7 +131,7 @@ export const ComponentPreviewClient = ({ slug, title, brand, keywords, children 
         </AnimatePresence>
       </div>
 
-      <BreakpointBar active={activeBp} onChange={setActiveBp} infoOpen={infoOpen} onInfoToggle={() => setInfoOpen(v => !v)} />
+      <BreakpointBar active={activeBp} onChange={setActiveBp} infoOpen={infoOpen} onInfoToggle={() => setInfoOpen(v => !v)} slug={slug} />
 
       <Drawer open={infoOpen && isMobile} onOpenChange={setInfoOpen} direction="bottom">
         <DrawerContent>

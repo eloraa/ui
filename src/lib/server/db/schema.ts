@@ -75,6 +75,25 @@ export const component = pgTable(
   ]
 );
 
+export const userLibrary = pgTable(
+  'user_library',
+  {
+    id: bigint('id', { mode: 'number' }).generatedAlwaysAsIdentity().primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    componentId: bigint('component_id', { mode: 'number' })
+      .notNull()
+      .references(() => component.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  table => [
+    index('user_library_user_idx').on(table.userId),
+    index('user_library_component_idx').on(table.componentId),
+    uniqueIndex('user_library_unique_idx').on(table.userId, table.componentId),
+  ]
+);
+
 export const componentRelations = relations(component, ({ one, many }) => ({
   brand: one(brand, {
     fields: [component.brandId],
@@ -88,6 +107,17 @@ export const brandRelations = relations(brand, ({ many }) => ({
   entityKeywords: many(entityKeyword),
 }));
 
+export const userLibraryRelations = relations(userLibrary, ({ one }) => ({
+  user: one(user, {
+    fields: [userLibrary.userId],
+    references: [user.id],
+  }),
+  component: one(component, {
+    fields: [userLibrary.componentId],
+    references: [component.id],
+  }),
+}));
+
 export const schema = {
   user,
   session,
@@ -99,6 +129,7 @@ export const schema = {
   entityKeyword,
   brand,
   component,
+  userLibrary,
   userRelations,
   sessionRelations,
   accountRelations,
@@ -108,6 +139,7 @@ export const schema = {
   entityKeywordRelations,
   componentRelations,
   brandRelations,
+  userLibraryRelations,
 };
 
 export { user, session, account, verification, twoFactor, passkey, userRelations, sessionRelations, accountRelations, twoFactorRelations, passkeyRelations };
