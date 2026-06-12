@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useRef, useCallback } from 'react';
-import { codeToHtml, type BundledLanguage } from 'shiki';
+import { BuiltinTheme, codeToHtml, type BundledLanguage } from 'shiki';
 import { Copy, Check } from 'lucide-react';
 import { Button } from './button';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip';
@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip';
 interface Props {
   children: string;
   lang: BundledLanguage;
-  theme?: string;
+  theme?: BuiltinTheme;
 }
 
 let highlighterPromise: Promise<void> | null = null;
@@ -41,7 +41,9 @@ export function CodeBlock({ children, lang, theme = 'vesper' }: Props) {
       if (!mountedRef.current) return;
       codeToHtml(children, { lang, theme }).then(setHtml);
     });
-    return () => { mountedRef.current = false; };
+    return () => {
+      mountedRef.current = false;
+    };
   }, [children, lang, theme]);
 
   const handleCopy = useCallback(async () => {
@@ -77,7 +79,7 @@ export function CodeBlock({ children, lang, theme = 'vesper' }: Props) {
   return (
     <>
       {copyButton}
-      <div dangerouslySetInnerHTML={{ __html: html }} />
+      <div dangerouslySetInnerHTML={{ __html: html }} className="overflow-auto hide-scrollbar" />
     </>
   );
 }

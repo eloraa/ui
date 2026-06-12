@@ -7,6 +7,7 @@ const componentsDir = path.join(__dirname, 'components');
 const indexPath = path.join(__dirname, 'index.ts');
 const manifestPath = path.join(__dirname, 'manifest.json');
 const publicRDir = path.join(__dirname, '..', 'public', 'r');
+const contentDir = path.join(__dirname, '..', 'content', 'components');
 
 interface Entry {
   name: string;
@@ -14,14 +15,41 @@ interface Entry {
   mainFile: string;
 }
 
-const FILE_TYPE_MAP: Record<string, string> = {
-  tsx: 'registry:component',
-  ts: 'registry:lib',
-};
+interface Frontmatter {
+  title?: string;
+  component?: string;
+  type?: string;
+  target?: string;
+  dependencies?: string[];
+}
 
-function getFileType(filePath: string) {
-  const ext = path.extname(filePath).replace('.', '');
-  return FILE_TYPE_MAP[ext] ?? 'registry:file';
+function parseFrontmatter(filePath: string): Frontmatter {
+  try {
+    const content = fs.readFileSync(filePath, 'utf-8');
+    const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!match) return {};
+
+    const result: Record<string, string | string[]> = {};
+    const lines = match[1].split(/\r?\n/);
+
+    for (const line of lines) {
+      const colonIdx = line.indexOf(':');
+      if (colonIdx === -1) continue;
+      const key = line.slice(0, colonIdx).trim();
+      let value = line.slice(colonIdx + 1).trim();
+      if (!key || !value) continue;
+
+      if (value.startsWith('[') && value.endsWith(']')) {
+        result[key] = value.slice(1, -1).split(',').map(v => v.trim().replace(/^['"]|['"]$/g, ''));
+      } else {
+        result[key] = value;
+      }
+    }
+
+    return result as unknown as Frontmatter;
+  } catch {
+    return {};
+  }
 }
 
 function titleFromName(name: string) {
@@ -98,19 +126,34 @@ ${imports},
   fs.mkdirSync(publicRDir, { recursive: true });
 
   const registryItems = entries.map(e => {
+    const mdxPath = path.join(contentDir, `${e.name}.mdx`);
+    const frontmatter = parseFrontmatter(mdxPath);
+    const type = frontmatter.type ?? 'component';
+    const target = frontmatter.target;
+    const title = frontmatter.title ?? titleFromName(e.name);
+
     const files = e.files
       .filter(f => path.basename(f) !== 'preview.tsx')
-      .map(f => ({
-        path: `uui/${f}`,
-        content: fs.readFileSync(path.join(__dirname, f), 'utf-8'),
-        type: getFileType(f),
-      }));
+      .map(f => {
+        const componentRelative = f.startsWith(`components/${e.name}/`)
+          ? f.slice(`components/${e.name}/`.length)
+          : f;
+        return {
+          path: `components/uui/${e.name}/${componentRelative}`,
+          content: fs.readFileSync(path.join(__dirname, f), 'utf-8'),
+          type: `registry:${type}`,
+          ...(target ? { target: `${target}/${componentRelative}` } : {}),
+        };
+      });
 
     return {
       name: e.name,
-      type: 'registry:component' as const,
-      title: titleFromName(e.name),
+      type: `registry:${type}`,
+      title,
       files,
+      ...(frontmatter.dependencies && frontmatter.dependencies.length > 0
+        ? { dependencies: frontmatter.dependencies }
+        : {}),
     };
   });
 
