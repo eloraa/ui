@@ -22,12 +22,16 @@ async function DiscoverComponentInner({ slug }: { slug: string }) {
     if (!hasRegistryComponent && !MDX) notFound();
   }
 
+  const frontmatter = page?.data._exports?.frontmatter as Record<string, unknown> | undefined;
+  const dependencies = (page?.data.dependencies || frontmatter?.dependencies) as string[] | undefined;
+
   return (
     <ComponentPreviewClient
       slug={slug}
       title={component?.title}
       brand={component?.brand}
       keywords={component?.keywords}
+      dependencies={dependencies}
     >
       {MDX && <MDX />}
     </ComponentPreviewClient>

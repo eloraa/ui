@@ -7,6 +7,6 @@ const create = browser<typeof Config, import("fumadocs-mdx/runtime/types").Inter
   }
 }>();
 const browserCollections = {
-  docs: create.doc("docs", {"sora-theme-picker.mdx": () => import("../content/components/sora-theme-picker.mdx?collection=docs"), }),
+  docs: create.doc("docs", {"family-signin-drawer.mdx": () => import("../content/components/family-signin-drawer.mdx?collection=docs"), "sora-theme-picker.mdx": () => import("../content/components/sora-theme-picker.mdx?collection=docs"), }),
 };
 export default browserCollections;

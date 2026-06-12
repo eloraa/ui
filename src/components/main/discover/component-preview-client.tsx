@@ -18,12 +18,13 @@ interface ComponentPreviewClientProps {
   title?: string;
   brand?: { name: string; image: string | null } | null;
   keywords?: { id: number; name: string }[];
+  dependencies?: string[];
   children?: ReactNode;
 }
 
 const PANEL_WIDTH = 520;
 
-function InfoPanelContent({ slug, children }: { slug: string; children: ReactNode }) {
+function InfoPanelContent({ slug, dependencies, children }: { slug: string; dependencies?: string[]; children: ReactNode }) {
   const [tab, setTab] = useState<'info' | 'code'>(() => {
     if (typeof document === 'undefined') return 'info';
     const value = '; ' + document.cookie;
@@ -48,7 +49,7 @@ function InfoPanelContent({ slug, children }: { slug: string; children: ReactNod
   });
   const [activeFile, setActiveFile] = useState(0);
   const entry = registryManifest.find(e => e.name === slug);
-  const codeFiles = (entry?.files ?? []).filter(f => !f.path.endsWith('preview.tsx'));
+    const codeFiles = (entry?.files ?? []).filter(f => !f.path.endsWith('preview.tsx'));
   const { theme } = useTheme();
 
   const handleTabChange = (t: 'info' | 'code') => {
@@ -120,6 +121,16 @@ function InfoPanelContent({ slug, children }: { slug: string; children: ReactNod
               </div>
             </div>
             {children}
+            {dependencies && dependencies.length > 0 && (
+              <div className="mb-4">
+                <h1 className="text-lg mb-2">Dependencies</h1>
+                <div className="flex flex-wrap gap-2">
+                  {dependencies.map(d => (
+                    <span key={d} className="text-xs bg-muted px-2 py-1 rounded-md">{d}</span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
         {tab === 'code' && codeFiles.length > 0 && (
@@ -144,7 +155,7 @@ function InfoPanelContent({ slug, children }: { slug: string; children: ReactNod
   );
 }
 
-export const ComponentPreviewClient = ({ slug, title, brand, keywords, children }: ComponentPreviewClientProps) => {
+export const ComponentPreviewClient = ({ slug, title, brand, keywords, dependencies, children }: ComponentPreviewClientProps) => {
   const [activeBp, setActiveBp] = useState<Breakpoint>('responsive');
   const [infoOpen, setInfoOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -200,7 +211,7 @@ export const ComponentPreviewClient = ({ slug, title, brand, keywords, children 
                 <button onClick={() => setInfoOpen(false)} className="absolute top-4 right-4 z-10 text-muted-foreground hover:text-foreground transition-colors">
                   <X className="size-4" />
                 </button>
-                <InfoPanelContent slug={slug}>{children}</InfoPanelContent>
+                <InfoPanelContent slug={slug} dependencies={dependencies}>{children}</InfoPanelContent>
               </div>
             </motion.div>
           )}
@@ -215,7 +226,7 @@ export const ComponentPreviewClient = ({ slug, title, brand, keywords, children 
             <DrawerTitle>Information</DrawerTitle>
           </DrawerHeader>
           <div className="px-0 pb-6 max-h-[70vh] overflow-y-auto pt-2">
-            <InfoPanelContent slug={slug}>{children}</InfoPanelContent>
+            <InfoPanelContent slug={slug} dependencies={dependencies}>{children}</InfoPanelContent>
           </div>
         </DrawerContent>
       </Drawer>

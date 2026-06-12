@@ -4,6 +4,28 @@
   "homepage": "https://uui.app",
   "items": [
     {
+      "name": "family-signin-drawer",
+      "type": "registry:block",
+      "title": "Family Sign In Drawer",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/uui/family-signin-drawer/drawer.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "components/uui/family-signin-drawer/family-signin-drawer.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "components/uui/family-signin-drawer/tabs.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "sora-theme-picker",
       "type": "registry:block",
       "title": "Sora Theme Picker",
