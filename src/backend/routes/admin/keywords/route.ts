@@ -28,7 +28,7 @@ export const adminKeywords = {
           success: true,
           ...result,
         });
-      } catch (error) {
+      } catch {
         throw new ApiError(500, 'Failed to fetch keywords');
       }
     });
@@ -43,7 +43,7 @@ export const adminKeywords = {
           success: true,
           data: result,
         });
-      } catch (error) {
+      } catch {
         throw new ApiError(500, 'Failed to create keyword');
       }
     });
@@ -59,7 +59,7 @@ export const adminKeywords = {
           success: true,
           data: result,
         });
-      } catch (error) {
+      } catch {
         throw new ApiError(500, 'Failed to update keyword');
       }
     });
@@ -73,7 +73,7 @@ export const adminKeywords = {
         return c.json({
           success: true,
         });
-      } catch (error) {
+      } catch {
         throw new ApiError(500, 'Failed to delete keyword');
       }
     });

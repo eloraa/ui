@@ -1,4 +1,4 @@
-import { db } from '@/lib/server/db';
+import { db, dbInteractive } from '@/lib/server/db';
 import { entityKeyword, keyword } from '@/lib/server/db/schema';
 import { eq, and, inArray } from 'drizzle-orm';
 
@@ -24,7 +24,7 @@ export async function getKeywordsForEntity(entityType: EntityType, entityId: num
  * Set keywords for an entity (replaces existing)
  */
 export async function setKeywordsForEntity(entityType: EntityType, entityId: number, keywordIds: number[]) {
-  await db.transaction(async tx => {
+  await dbInteractive.transaction(async tx => {
     // Remove existing keywords
     await tx
       .delete(entityKeyword)

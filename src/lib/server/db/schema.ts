@@ -1,4 +1,4 @@
-import { pgTable, pgEnum, text, integer, bigint, index, uniqueIndex } from 'drizzle-orm/pg-core';
+import { pgTable, pgEnum, text, integer, bigint, timestamp, index, uniqueIndex } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 import { account, accountRelations, passkey, passkeyRelations, session, sessionRelations, twoFactor, twoFactorRelations, user, userRelations, verification } from './auth-schema';
 
@@ -58,6 +58,66 @@ export const brand = pgTable(
   ]
 );
 
+export const component = pgTable(
+  'component',
+  {
+    id: bigint('id', { mode: 'number' }).generatedAlwaysAsIdentity().primaryKey(),
+    title: text('title').notNull(),
+    slug: text('slug').notNull().unique(),
+    brandId: bigint('brand_id', { mode: 'number' }).references(() => brand.id, { onDelete: 'set null' }),
+    images: text('images').array().notNull().default([]),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  table => [
+    uniqueIndex('component_slug_idx').on(table.slug),
+    index('component_brand_idx').on(table.brandId),
+  ]
+);
+
+export const userLibrary = pgTable(
+  'user_library',
+  {
+    id: bigint('id', { mode: 'number' }).generatedAlwaysAsIdentity().primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    componentId: bigint('component_id', { mode: 'number' })
+      .notNull()
+      .references(() => component.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  table => [
+    index('user_library_user_idx').on(table.userId),
+    index('user_library_component_idx').on(table.componentId),
+    uniqueIndex('user_library_unique_idx').on(table.userId, table.componentId),
+  ]
+);
+
+export const componentRelations = relations(component, ({ one, many }) => ({
+  brand: one(brand, {
+    fields: [component.brandId],
+    references: [brand.id],
+  }),
+  entityKeywords: many(entityKeyword),
+}));
+
+export const brandRelations = relations(brand, ({ many }) => ({
+  components: many(component),
+  entityKeywords: many(entityKeyword),
+}));
+
+export const userLibraryRelations = relations(userLibrary, ({ one }) => ({
+  user: one(user, {
+    fields: [userLibrary.userId],
+    references: [user.id],
+  }),
+  component: one(component, {
+    fields: [userLibrary.componentId],
+    references: [component.id],
+  }),
+}));
+
 export const schema = {
   user,
   session,
@@ -68,6 +128,8 @@ export const schema = {
   keyword,
   entityKeyword,
   brand,
+  component,
+  userLibrary,
   userRelations,
   sessionRelations,
   accountRelations,
@@ -75,6 +137,9 @@ export const schema = {
   passkeyRelations,
   keywordRelations,
   entityKeywordRelations,
+  componentRelations,
+  brandRelations,
+  userLibraryRelations,
 };
 
 export { user, session, account, verification, twoFactor, passkey, userRelations, sessionRelations, accountRelations, twoFactorRelations, passkeyRelations };

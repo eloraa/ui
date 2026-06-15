@@ -1,4 +1,4 @@
-import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useInfiniteQuery, useMutation, useQueryClient, type InfiniteData } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import type {
   KeywordListFilters,
@@ -76,8 +76,34 @@ export function useCreateKeyword() {
 
   return useMutation({
     mutationFn: createKeyword,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['admin-keywords-list-infinite'] });
+    onSuccess: (response) => {
+      // Optimistically add to the first page of cache
+      queryClient.setQueryData<InfiniteData<KeywordListResponse>>(
+        ['admin-keywords-list-infinite'],
+        (oldData) => {
+          if (!oldData) return oldData;
+
+          const newKeyword = response.data;
+          const updatedPages = [...oldData.pages];
+
+          // Add to the first page
+          if (updatedPages.length > 0) {
+            updatedPages[0] = {
+              ...updatedPages[0],
+              data: [newKeyword, ...updatedPages[0].data],
+              meta: {
+                ...updatedPages[0].meta,
+                total: updatedPages[0].meta.total + 1,
+              },
+            };
+          }
+
+          return {
+            ...oldData,
+            pages: updatedPages,
+          };
+        }
+      );
     },
   });
 }
@@ -100,8 +126,24 @@ export function useUpdateKeyword() {
 
   return useMutation({
     mutationFn: ({ id, payload }: { id: number; payload: UpdateKeywordPayload }) => updateKeyword(id, payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['admin-keywords-list-infinite'] });
+    onSuccess: (data, variables) => {
+      // Optimistically update the cache instead of invalidating
+      queryClient.setQueryData<InfiniteData<KeywordListResponse>>(
+        ['admin-keywords-list-infinite'],
+        (oldData) => {
+          if (!oldData) return oldData;
+
+          return {
+            ...oldData,
+            pages: oldData.pages.map(page => ({
+              ...page,
+              data: page.data.map(keyword =>
+                keyword.id === variables.id ? { ...keyword, ...data.data } : keyword
+              ),
+            })),
+          };
+        }
+      );
     },
   });
 }
@@ -122,8 +164,26 @@ export function useDeleteKeyword() {
 
   return useMutation({
     mutationFn: deleteKeyword,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['admin-keywords-list-infinite'] });
+    onSuccess: (data, id) => {
+      // Optimistically remove from cache instead of invalidating
+      queryClient.setQueryData<InfiniteData<KeywordListResponse>>(
+        ['admin-keywords-list-infinite'],
+        (oldData) => {
+          if (!oldData) return oldData;
+
+          return {
+            ...oldData,
+            pages: oldData.pages.map(page => ({
+              ...page,
+              data: page.data.filter(keyword => keyword.id !== id),
+              meta: {
+                ...page.meta,
+                total: page.meta.total - 1,
+              },
+            })),
+          };
+        }
+      );
     },
   });
 }
