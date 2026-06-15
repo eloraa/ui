@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${ibm_plex_mono.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${ibm_plex_mono.variable} antialiased sora-theme-picker`} suppressHydrationWarning>
       <body>
         <div style={{ display: 'contents' }}>
           <ThemeResolver />
