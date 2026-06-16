@@ -1,3 +1,4 @@
+import { cacheTag } from 'next/cache';
 import { db } from '@/lib/server/db';
 import { component, brand } from '@/lib/server/db/schema';
 import { asc, desc, eq, sql, ilike } from 'drizzle-orm';
@@ -13,6 +14,8 @@ interface ComponentListFilters {
 }
 
 export async function fetchComponentsList(filters: ComponentListFilters = {}): Promise<ComponentListResult> {
+  'use cache'
+  cacheTag('components')
   const page = filters.page || 1;
   const perPage = filters.per_page || 20;
   const offset = (page - 1) * perPage;

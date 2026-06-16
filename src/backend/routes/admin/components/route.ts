@@ -10,6 +10,7 @@ import { deleteComponent } from '@/services/components/delete';
 import { fetchComponentsList } from '@/services/components/list';
 import { uploadImage } from '@/services/upload/image';
 import { getKeywordsForEntity } from '@/services/keywords/entity-keywords';
+import { updateTag } from 'next/cache';
 import { z } from 'zod';
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
@@ -127,6 +128,8 @@ export const adminComponents = {
 
         const result = await createComponent({ title, slug, brandId, images: imageUrls, keywords });
 
+        updateTag('components')
+
         return c.json({
           success: true,
           data: result,
@@ -188,6 +191,8 @@ export const adminComponents = {
           keywords,
         });
 
+        updateTag('components')
+
         return c.json({
           success: true,
           data: result,
@@ -203,6 +208,8 @@ export const adminComponents = {
 
       try {
         await deleteComponent(id);
+
+        updateTag('components')
 
         return c.json({
           success: true,
