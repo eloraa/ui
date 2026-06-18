@@ -11,7 +11,7 @@ export async function createComponent(payload: CreateComponentPayload): Promise<
     .values({
       title: payload.title,
       slug: payload.slug,
-      brandId: payload.brandId ?? null,
+      brandId: payload.brandId || null,
       images: payload.images ?? [],
     })
     .returning({

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import matter from 'gray-matter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const componentsDir = path.join(__dirname, 'components');
@@ -21,32 +22,34 @@ interface Frontmatter {
   type?: string;
   target?: string;
   dependencies?: string[];
+  cssVars?: Record<string, Record<string, string>>;
+  css?: Record<string, unknown>;
 }
 
 function parseFrontmatter(filePath: string): Frontmatter {
   try {
     const content = fs.readFileSync(filePath, 'utf-8');
-    const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-    if (!match) return {};
+    const { data } = matter(content);
 
-    const result: Record<string, string | string[]> = {};
-    const lines = match[1].split(/\r?\n/);
+    const fm: Frontmatter = {};
+    if (typeof data.title === 'string') fm.title = data.title;
+    if (typeof data.component === 'string') fm.component = data.component;
+    if (typeof data.type === 'string') fm.type = data.type;
+    if (typeof data.target === 'string') fm.target = data.target;
 
-    for (const line of lines) {
-      const colonIdx = line.indexOf(':');
-      if (colonIdx === -1) continue;
-      const key = line.slice(0, colonIdx).trim();
-      let value = line.slice(colonIdx + 1).trim();
-      if (!key || !value) continue;
-
-      if (value.startsWith('[') && value.endsWith(']')) {
-        result[key] = value.slice(1, -1).split(',').map(v => v.trim().replace(/^['"]|['"]$/g, ''));
-      } else {
-        result[key] = value.replace(/^['"]|['"]$/g, '');
-      }
+    if (Array.isArray(data.dependencies)) {
+      fm.dependencies = data.dependencies.map(String);
     }
 
-    return result as unknown as Frontmatter;
+    if (data.cssVars && typeof data.cssVars === 'object' && !Array.isArray(data.cssVars)) {
+      fm.cssVars = data.cssVars as Record<string, Record<string, string>>;
+    }
+
+    if (data.css && typeof data.css === 'object' && !Array.isArray(data.css)) {
+      fm.css = data.css as Record<string, unknown>;
+    }
+
+    return fm;
   } catch {
     return {};
   }
@@ -154,6 +157,8 @@ ${imports},
       ...(frontmatter.dependencies && frontmatter.dependencies.length > 0
         ? { dependencies: frontmatter.dependencies }
         : {}),
+      ...(frontmatter.cssVars ? { cssVars: frontmatter.cssVars } : {}),
+      ...(frontmatter.css ? { css: frontmatter.css } : {}),
     };
   });
 

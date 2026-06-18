@@ -1,0 +1,19 @@
+---
+title: Text Shimmer Animation
+component: text-shimmer-animation-on-hover
+type: block
+target: "@components/uui/text-shimmer-animation"
+cssVars:
+  theme:
+    --animate-shimmer: text-shimmer 2s cubic-bezier(.4, 0, .2, 1) infinite
+css:
+  "@property --highlight-x":
+    syntax: "<percentage>"
+    inherits: false
+    initial-value: "-56%"
+  "@keyframes text-shimmer":
+    "0%":
+      --highlight-x: "-56%"
+    "100%":
+      --highlight-x: "100%"
+---
