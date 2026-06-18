@@ -74,9 +74,49 @@
   }
 }
 
+.sora-theme-picker.light,
+.sora-theme-picker:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+
+  --primary: oklch(0.673 0.162 144.207);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.204 0 0);
+
+  --accent: oklch(0 0 0);
+  --accent-foreground: oklch(0.204 0 0);
+
+  --destructive: oklch(0.577 0.215 27.319);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --ring: oklch(0.145 0 0);
+  --radius: 0.7rem;
+
+  --primary-light: oklch(0.632 0.254 21.863);
+
+  --font-sans: 'DM Sans Variable', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --sidebar-width: 196px;
+}
+
 
 .sora-theme-picker.dark,
-.sora-theme-picker:root {
+.sora-theme-picker.dark:root {
   --background: oklch(0.301 0 0);
   --foreground: oklch(0.985 0 0);
 
