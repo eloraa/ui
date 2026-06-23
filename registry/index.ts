@@ -13,8 +13,18 @@ export const registry: Record<string, React.LazyExoticComponent<React.ComponentT
     const firstExport = Object.keys(mod).find(k => typeof mod[k] === 'function' || typeof mod[k] === 'object');
     return { default: (mod.default ?? mod[firstExport!]) as React.ComponentType<unknown> };
   }),
+  'dropbox-upload': React.lazy(async () => {
+    const mod = await import('./components/dropbox-upload/preview');
+    const firstExport = Object.keys(mod).find(k => typeof mod[k] === 'function' || typeof mod[k] === 'object');
+    return { default: (mod.default ?? mod[firstExport!]) as React.ComponentType<unknown> };
+  }),
   'family-signin-drawer': React.lazy(async () => {
     const mod = await import('./components/family-signin-drawer/preview');
+    const firstExport = Object.keys(mod).find(k => typeof mod[k] === 'function' || typeof mod[k] === 'object');
+    return { default: (mod.default ?? mod[firstExport!]) as React.ComponentType<unknown> };
+  }),
+  'snapchat-loader': React.lazy(async () => {
+    const mod = await import('./components/snapchat-loader/preview');
     const firstExport = Object.keys(mod).find(k => typeof mod[k] === 'function' || typeof mod[k] === 'object');
     return { default: (mod.default ?? mod[firstExport!]) as React.ComponentType<unknown> };
   }),

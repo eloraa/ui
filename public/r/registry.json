@@ -22,6 +22,24 @@
       ]
     },
     {
+      "name": "dropbox-upload",
+      "type": "registry:block",
+      "title": "Dropbox Upload",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/uui/dropbox-upload/dropbox-upload.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "components/uui/dropbox-upload/example.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
       "name": "family-signin-drawer",
       "type": "registry:block",
       "title": "Family Sign In Drawer",
@@ -40,6 +58,21 @@
         {
           "path": "components/uui/family-signin-drawer/tabs.tsx",
           "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "snapchat-loader",
+      "type": "registry:component",
+      "title": "Snapchat Loader",
+      "files": [
+        {
+          "path": "components/uui/snapchat-loader/example.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/uui/snapchat-loader/snapchat-loader.tsx",
+          "type": "registry:component"
         }
       ]
     },
